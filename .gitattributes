@@ -1,0 +1,16 @@
+# Normalize text files to LF across all development environments.
+* text=auto eol=lf
+
+# Preserve Windows-specific line endings for batch scripts.
+*.bat text eol=crlf
+*.cmd text eol=crlf
+
+# Prevent line ending conversion for binary assets.
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+*.ico binary
+*.pdf binary
+*.woff binary
+*.woff2 binary

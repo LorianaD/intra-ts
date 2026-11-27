@@ -1,0 +1,10 @@
+{
+  // Maintain consistent line endings across development environments.
+  "files.eol": "\n",
+
+  // Remove unnecessary trailing whitespace when saving files.
+  "files.trimTrailingWhitespace": true,
+
+  // Ensure that source files end with a newline.
+  "files.insertFinalNewline": true
+}
