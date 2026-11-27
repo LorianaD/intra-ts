@@ -1,0 +1,20 @@
+/* Load the Inter variable font to support multiple font weights
+   without requiring separate static font files. */
+@font-face {
+  font-family: "Inter";
+  src: url("../../../public/asset/fonts/Inter/Inter-VariableFont_opsz,wght.ttf")
+    format("truetype");
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+/* Load the italic variant to support native italic styling. */
+@font-face {
+  font-family: "Inter";
+  src: url("../../../public/asset/fonts/Inter/Inter-Italic-VariableFont_opsz,wght.ttf")
+    format("truetype");
+  font-style: italic;
+  font-weight: 100 900;
+  font-display: swap;
+}

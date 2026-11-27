@@ -1,0 +1,27 @@
+/* BACKGROUND colors */
+
+.bk-primary {
+    background: var(--color-primary);
+}
+
+.bk-secondary {
+    background: var(--color-secondary);
+}
+
+.bk-gray {
+    background: var(--color-background);
+}
+
+.bk-white {
+    background: var(--color-surface);
+}
+
+/* TEXT colors */
+
+.text-primary {
+    color: var(--color-primary);
+}
+
+.text-secondary {
+    color: var(--color-secondary);
+}
