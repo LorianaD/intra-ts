@@ -1,6 +1,6 @@
 const routes: Record<string, string> = {
   "/": "/src/pages/Home/Home.html",
-  "/projects": "/src/pages/Projects/Projects.html",
+  "/dashboard": "/src/pages/Dashboard/index.html",
 };
 
 // Get the current route from the URL hash
