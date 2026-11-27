@@ -1,0 +1,28 @@
+name: intraverse-test
+
+services:
+
+  db-test:
+    image: postgres:18
+    container_name: intraverse-db-test
+    restart: unless-stopped
+
+    environment:
+      POSTGRES_DB: intraverse_test
+      POSTGRES_USER: intraverse_test
+      POSTGRES_PASSWORD: intraverse_test
+
+    ports:
+      - "127.0.0.1:5434:5432"
+
+    tmpfs:
+      - /var/lib/postgresql
+
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  postgres_data:
