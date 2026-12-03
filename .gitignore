@@ -19,6 +19,9 @@ backend/target/
 .classpath
 .project
 .settings/
+.vscode/*
+!.vscode/settings.json
+!.vscode/extensions.json
 
 # System files
 .DS_Store

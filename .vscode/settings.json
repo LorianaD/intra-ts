@@ -6,5 +6,8 @@
   "files.trimTrailingWhitespace": true,
 
   // Ensure that source files end with a newline.
-  "files.insertFinalNewline": true
+  "files.insertFinalNewline": true,
+
+  // Automatically configure Java null analysis.
+  "java.compile.nullAnalysis.mode": "automatic"
 }
