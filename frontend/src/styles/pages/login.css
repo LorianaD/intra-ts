@@ -1,0 +1,184 @@
+/* =========================
+   Login page
+   ========================= */
+
+.login-page {
+    display: flex;
+    min-height: 100vh;
+    min-height: 100dvh;
+}
+
+/* =========================
+   Login section
+   ========================= */
+
+.login-section {
+    width: 42%;
+    padding: var(--space-7) var(--space-8);
+    background-color: var(--color-surface);
+}
+
+.login-content {
+    width: 100%;
+    max-width: 500px;
+    margin-inline: auto;
+}
+
+.login-desktop-title p,
+.login-mobile-title p {
+    margin-top: var(--space-2);
+}
+
+/* =========================
+   Campus presentation
+   ========================= */
+
+.login-hero {
+    width: 58%;
+    padding: var(--space-7);
+
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+
+    color: #FFFFFF;
+
+    background-color: var(--color-primary);
+
+    background-image:
+        var(--gradient-brand),
+        url("../../../public/asset/images/background/login-background.png");
+
+    background-size: cover;
+    background-position: right center;
+    background-repeat: no-repeat;
+}
+
+/* =========================
+   Mobile elements
+   ========================= */
+
+.login-mobile-title,
+.login-mobile-divider,
+.login-mobile-forgot {
+    display: none;
+}
+
+/* =========================
+   Tablet
+   ========================= */
+
+@media (max-width: 1024px) {
+
+    .login-section {
+        width: 50%;
+        padding: var(--space-6);
+    }
+
+    .login-hero {
+        width: 50%;
+        padding: var(--space-6);
+    }
+
+}
+
+/* =========================
+   Mobile
+   ========================= */
+
+@media (max-width: 767px) {
+
+    .login-page {
+        flex-direction: column;
+        background: var(--color-surface);
+    }
+
+    /* Login section */
+
+    .login-section {
+        width: 100%;
+        min-height: 100vh;
+        min-height: 100dvh;
+
+        padding: 0;
+        gap: 0;
+
+        justify-content: flex-start;
+        background-color: transparent;
+    }
+
+    /* Logo */
+
+    .login-logo {
+        min-height: 225px;
+        padding: var(--space-5);
+
+        align-items: flex-start;
+        color: #FFFFFF;
+
+        background-color: var(--color-primary);
+
+        background-image:
+            var(--gradient-brand),
+            url("../../../public/asset/images/background/login-background.png");
+
+        background-size: cover;
+        background-position: center top;
+        background-repeat: no-repeat;
+    }
+
+    .login-logo .text-muted {
+        color: rgb(255 255 255 / 80%);
+    }
+
+    /* Login content */
+
+    .login-content {
+        position: relative;
+
+        flex: 1;
+        max-width: none;
+
+        margin-top: calc(-1 * var(--radius-lg));
+
+        padding: var(--space-6) var(--space-5);
+        gap: var(--space-4);
+
+        background-color: var(--color-surface);
+
+        border-top-left-radius: var(--radius-lg);
+        border-top-right-radius: var(--radius-lg);
+    }
+
+    /* Hide desktop elements */
+
+    .login-hero,
+    .login-footer,
+    .login-desktop-title,
+    .login-desktop-divider,
+    .login-desktop-forgot,
+    .login-remember {
+        display: none;
+    }
+
+    /* Show mobile elements */
+
+    .login-mobile-title,
+    .login-mobile-divider,
+    .login-mobile-forgot {
+        display: block;
+    }
+
+    /* Accessible form labels */
+
+    .login-content .form-label {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        overflow: hidden;
+        clip-path: inset(50%);
+        white-space: nowrap;
+    }
+
+}

@@ -1,16 +1,27 @@
-/* Base */
+/* ==============================
+   Base
+   ============================== */
+
 @import url("./base/fonts.css");
 @import url("./base/variables.css");
 @import url("./base/reset.css");
 @import url("./base/typography.css");
 
-/* Utilities */
+
+/* ==============================
+   Components
+   ============================== */
+
+@import url("./components/buttons.css");
+@import url("./components/forms.css");
+@import url("./components/dividers.css");
+
+/* ==============================
+   Utilities
+   ============================== */
+
+@import url("./utilities/layout.css");
 @import url("./utilities/spacing.css");
 @import url("./utilities/effects.css");
-/* @import url("./utilities/layout.css"); */
-/* @import url("./utilities/colors.css"); */
-
-/* Components */
-@import url("./components/buttons.css");
-/* @import url("./components/badges.css"); */
-/* @import url("./components/forms.css"); */
+@import url("./utilities/colors.css");
+@import url("./utilities/responsive.css");
