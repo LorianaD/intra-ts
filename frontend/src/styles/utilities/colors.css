@@ -1,27 +1,70 @@
-/* BACKGROUND colors */
-
+/* Background colors */
 .bk-primary {
-    background: var(--color-primary);
+    background-color: var(--color-primary);
 }
 
 .bk-secondary {
-    background: var(--color-secondary);
+    background-color: var(--color-secondary);
 }
 
 .bk-gray {
-    background: var(--color-background);
+    background-color: var(--color-background);
 }
 
 .bk-white {
-    background: var(--color-surface);
+    background-color: var(--color-surface);
 }
 
-/* TEXT colors */
+.bk-success {
+    background-color: var(--color-success);
+}
 
+.bk-danger {
+    background-color: var(--color-danger);
+}
+
+.bk-warning {
+    background-color: var(--color-warning);
+}
+
+.bk-border {
+    background-color: var(--color-border);
+}
+
+/* Gradients */
+.bk-gradient-brand {
+    background-image: var(--gradient-brand);
+}
+
+/* Text colors */
 .text-primary {
     color: var(--color-primary);
 }
 
 .text-secondary {
     color: var(--color-secondary);
+}
+
+.text-default {
+    color: var(--color-text-primary);
+}
+
+.text-muted {
+    color: var(--color-text-muted);
+}
+
+.text-white {
+    color: #FFFFFF;
+}
+
+.text-success {
+    color: var(--color-success);
+}
+
+.text-danger {
+    color: var(--color-danger);
+}
+
+.text-warning {
+    color: var(--color-warning);
 }

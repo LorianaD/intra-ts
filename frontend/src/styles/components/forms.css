@@ -1,0 +1,96 @@
+/* Form group */
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+}
+
+/* Label */
+.form-label {
+    font-size: 0.875rem;
+    font-weight: 500;
+}
+
+/* Input */
+.form-input {
+    width: 100%;
+    min-width: 0;
+    padding: var(--space-3);
+
+    background-color: var(--color-surface);
+    color: var(--color-text-primary);
+
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+
+    outline: none;
+    font: inherit;
+
+    transition: border-color 0.2s ease,
+                box-shadow 0.2s ease;
+}
+
+.form-input::placeholder {
+    color: var(--color-text-muted);
+}
+
+/* Focus */
+.form-input:focus {
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 3px rgb(0 112 224 / 12%);
+}
+
+/* Error */
+.form-input-error,
+.form-input-error:focus {
+    border-color: var(--color-danger);
+}
+
+.form-error {
+    color: var(--color-danger);
+    font-size: 0.75rem;
+}
+
+/* Input with icons */
+.input-group {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+
+    width: 100%;
+    padding: var(--space-3);
+
+    background-color: var(--color-surface);
+
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+
+    transition: border-color 0.2s ease,
+                box-shadow 0.2s ease;
+}
+
+.input-group .form-input {
+    flex: 1;
+    padding: 0;
+    border: none;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+}
+
+.input-group:focus-within {
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 3px rgb(0 112 224 / 12%);
+}
+
+.input-group-error,
+.input-group-error:focus-within {
+    border-color: var(--color-danger);
+}
+
+.form-checkbox {
+    width: var(--space-4);
+    height: var(--space-4);
+    accent-color: var(--color-primary);
+    cursor: pointer;
+}
