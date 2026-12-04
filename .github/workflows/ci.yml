@@ -1,0 +1,47 @@
+# ============================================================
+# INTRAVERSE - CONTINUOUS INTEGRATION (CI)
+# ============================================================
+# This workflow is the main CI orchestrator.
+# It calls the frontend and backend workflows to ensure
+# that both parts of the application compile successfully.
+# ============================================================
+
+name: CI
+
+# Events that trigger the CI workflow.
+on:
+
+    # Runs after each push to the main branch,
+    # including after a Pull Request is merged.
+    push:
+        branches:
+            - main
+
+    # Runs when a Pull Request targeting the main branch
+    # is opened, reopened or updated with new commits.
+    pull_request:
+        branches:
+            - main
+
+    # Allows the workflow to be triggered manually
+    # from the GitHub Actions tab.
+    workflow_dispatch:
+
+# Grants read-only access to the repository contents.
+# The workflow does not need permission to modify the repository.
+permissions:
+    contents: read
+
+# List of jobs to execute.
+# Both jobs are independent and run in parallel.
+jobs:
+
+    # Calls the reusable frontend workflow.
+    frontend:
+        name: Frontend CI
+        uses: ./.github/workflows/frontend-ci.yml
+
+    # Calls the reusable backend workflow.
+    backend:
+        name: Backend CI
+        uses: ./.github/workflows/backend-ci.yml
