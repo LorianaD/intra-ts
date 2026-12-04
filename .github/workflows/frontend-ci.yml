@@ -1,0 +1,93 @@
+# ============================================================
+# INTRAVERSE - FRONTEND CI
+# ============================================================
+# This workflow checks that the frontend compiles successfully.
+#
+# Technologies:
+# - HTML5
+# - Custom CSS framework
+# - TypeScript
+# - Node.js / npm
+#
+# Future improvements:
+# - Unit tests
+# - Code quality checks
+# - Dependency caching
+# ============================================================
+
+name: Frontend CI
+
+# Makes this workflow reusable.
+# It is called by the main ci.yml workflow.
+on:
+    workflow_call:
+
+jobs:
+
+    # Unique identifier of the frontend job.
+    frontend-check:
+
+        # Job name displayed in the GitHub Actions interface.
+        name: Frontend Check
+
+        # Operating system used by the GitHub-hosted runner.
+        # A runner is a virtual machine that executes the job.
+        runs-on: ubuntu-24.04
+
+        # Maximum execution time in minutes.
+        # Prevents the job from running indefinitely.
+        timeout-minutes: 10
+
+        # Default configuration for shell commands.
+        defaults:
+            run:
+
+                # All "run" commands are executed from
+                # the frontend directory instead of
+                # the repository root directory.
+                working-directory: frontend
+
+        # List of steps executed sequentially.
+        # Each step must succeed before the next one runs.
+        steps:
+
+            # ------------------------------------------------
+            # 1. Checkout repository
+            # ------------------------------------------------
+            # Downloads the repository files to the runner.
+            # This allows the following steps to access
+            # the source code and configuration files.
+            - name: Checkout repository
+              uses: actions/checkout@v4
+
+            # ------------------------------------------------
+            # 2. Setup Node.js
+            # ------------------------------------------------
+            # Installs Node.js and npm on the runner.
+            # Node.js is required to run the TypeScript compiler.
+            - name: Setup Node.js
+              uses: actions/setup-node@v4
+              with:
+                  node-version: '24'
+
+            # ------------------------------------------------
+            # 3. Install dependencies
+            # ------------------------------------------------
+            # Installs the exact dependency versions defined
+            # in the package-lock.json file.
+            #
+            # Unlike npm install, npm ci provides a clean
+            # and reproducible installation for CI environments.
+            - name: Install dependencies
+              run: npm ci
+
+            # ------------------------------------------------
+            # 4. Build frontend
+            # ------------------------------------------------
+            # Executes the build script defined in package.json.
+            # This script runs the TypeScript compiler (tsc).
+            #
+            # If a compilation error occurs, the command returns
+            # a non-zero exit code and the job fails.
+            - name: Build frontend
+              run: npm run build

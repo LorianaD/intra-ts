@@ -1,0 +1,105 @@
+# ============================================================
+# INTRAVERSE - BACKEND CI
+# ============================================================
+# This workflow checks that the backend compiles successfully.
+#
+# Technologies:
+# - Java 25
+# - Spring Boot
+# - Maven
+# - PostgreSQL
+# - Flyway
+#
+# Future improvements:
+# - Unit tests
+# - Integration tests
+# - Database migration checks
+# - Dependency caching
+# ============================================================
+
+name: Backend CI
+
+# Makes this workflow reusable.
+# It is called by the main ci.yml workflow.
+on:
+    workflow_call:
+
+jobs:
+
+    # Unique identifier of the backend job.
+    backend-check:
+
+        # Job name displayed in the GitHub Actions interface.
+        name: Backend Check
+
+        # Operating system used by the GitHub-hosted runner.
+        # A runner is a virtual machine that executes the job.
+        runs-on: ubuntu-24.04
+
+        # Maximum execution time in minutes.
+        # Prevents the job from running indefinitely.
+        timeout-minutes: 15
+
+        # Default configuration for shell commands.
+        defaults:
+            run:
+
+                # All "run" commands are executed from
+                # the backend directory instead of
+                # the repository root directory.
+                working-directory: backend
+
+        # List of steps executed sequentially.
+        # Each step must succeed before the next one runs.
+        steps:
+
+            # ------------------------------------------------
+            # 1. Checkout repository
+            # ------------------------------------------------
+            # Downloads the repository files to the runner.
+            # This allows the following steps to access
+            # the Java source code and Maven configuration.
+            - name: Checkout repository
+              uses: actions/checkout@v4
+
+            # ------------------------------------------------
+            # 2. Setup Java
+            # ------------------------------------------------
+            # Installs the Java Development Kit (JDK).
+            # The Java version must match the version
+            # defined in the pom.xml file.
+            #
+            # Temurin is an OpenJDK distribution
+            # maintained by Eclipse Adoptium.
+            - name: Setup Java
+              uses: actions/setup-java@v4
+              with:
+                  java-version: '25'
+                  distribution: 'temurin'
+
+            # ------------------------------------------------
+            # 3. Make Maven Wrapper executable
+            # ------------------------------------------------
+            # Linux requires execution permissions to run
+            # the Maven Wrapper shell script (mvnw).
+            #
+            # chmod +x grants execution permission to the file.
+            - name: Make Maven Wrapper executable
+              run: chmod +x mvnw
+
+            # ------------------------------------------------
+            # 4. Compile backend
+            # ------------------------------------------------
+            # The Maven Wrapper uses the Maven version
+            # defined in the project configuration.
+            #
+            # The compile command downloads the required
+            # dependencies and compiles the Java source code.
+            #
+            # If a compilation error occurs, the command returns
+            # a non-zero exit code and the job fails.
+            #
+            # Unit and integration tests are not executed yet.
+            # A database connection is not required at this stage.
+            - name: Compile backend
+              run: ./mvnw compile
