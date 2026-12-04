@@ -1,52 +1,105 @@
-/* Tablet - 768px */
+/* ==========================================================
+   RESPONSIVE UTILITIES
+   ==========================================================
+
+   Responsive classes apply styles when the viewport
+   reaches a specific minimum width.
+
+   This file follows a mobile-first approach:
+   - Default classes apply to all screen sizes.
+   - md:* classes apply from 768px.
+   - lg:* classes apply from 1024px.
+
+   The colon must be escaped with a backslash in CSS
+   selectors because it normally introduces a pseudo-class.
+
+   CSS example:
+   .md\:block { display: block; }
+
+   HTML example:
+   <div class="hidden md:block">Content</div>
+
+   Do not add a backslash to the class name in HTML.
+*/
+
+
+/* ==============================
+   Tablet - 768px and above
+   ============================== */
+
 @media (min-width: 768px) {
+
+    /* Hide an element from the medium breakpoint. */
     .md\:hidden {
         display: none;
     }
 
+    /* Display an element as a block. */
     .md\:block {
         display: block;
     }
 
+    /* Enable Flexbox. */
     .md\:flex {
         display: flex;
     }
 
+    /* Arrange flex items horizontally in standard writing mode. */
     .md\:flex-row {
         flex-direction: row;
     }
 
+    /* Arrange flex items vertically in standard writing mode. */
     .md\:flex-col {
         flex-direction: column;
     }
 
+    /* Set the element width to 50%. */
     .md\:w-half {
         width: 50%;
     }
 
+    /* Align text to the left. */
     .md\:text-left {
         text-align: left;
     }
 }
 
-/* Desktop - 1024px */
+
+/* ==============================
+   Desktop - 1024px and above
+   ============================== */
+
+/* Large breakpoint utilities are declared after medium
+   breakpoint utilities.
+
+   When both media queries match, later declarations can
+   override earlier declarations with equal specificity.
+*/
+
 @media (min-width: 1024px) {
+
+    /* Hide an element on larger screens. */
     .lg\:hidden {
         display: none;
     }
 
+    /* Display an element as a block. */
     .lg\:block {
         display: block;
     }
 
+    /* Enable Flexbox on larger screens. */
     .lg\:flex {
         display: flex;
     }
 
+    /* Arrange flex items horizontally in standard writing mode. */
     .lg\:flex-row {
         flex-direction: row;
     }
 
+    /* Arrange flex items vertically in standard writing mode. */
     .lg\:flex-col {
         flex-direction: column;
     }

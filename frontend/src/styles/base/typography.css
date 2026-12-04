@@ -1,3 +1,21 @@
+/* ==========================================================
+   TYPOGRAPHY
+   ==========================================================
+
+   Define the default typography and reusable text classes.
+
+   Combine font size, weight, alignment and line height
+   utilities directly in HTML.
+
+   Example:
+   <h1 class="text-3xl font-bold leading-tight">
+       Page title
+   </h1>
+*/
+
+
+/* Default typography inherited by most HTML elements. */
+
 body {
   font-family: var(--font-family);
   font-size: 1rem;
@@ -5,22 +23,47 @@ body {
   color: var(--color-text-primary);
 }
 
-/* Font sizes */
-.text-4xl { font-size: 2.5rem; }
-.text-3xl { font-size: 2rem; }
-.text-2xl { font-size: 1.5rem; }
-.text-lg { font-size: 1.125rem; }
-.text-base { font-size: 1rem; }
-.text-sm { font-size: 0.875rem; }
-.text-xs { font-size: 0.75rem; }
 
-/* Font weights */
+/* ==============================
+   Font sizes
+   ============================== */
+
+/* rem units are relative to the root font size.
+
+   Pixel equivalents below assume a root font size of 16px.
+
+   Use larger sizes for headings and smaller sizes
+   for labels, captions and secondary information.
+*/
+
+.text-4xl { font-size: 2.5rem; }   /* 40px */
+.text-3xl { font-size: 2rem; }     /* 32px */
+.text-2xl { font-size: 1.5rem; }   /* 24px */
+.text-lg { font-size: 1.125rem; }  /* 18px */
+.text-base { font-size: 1rem; }    /* 16px */
+.text-sm { font-size: 0.875rem; }  /* 14px */
+.text-xs { font-size: 0.75rem; }   /* 12px */
+
+
+/* ==============================
+   Font weights
+   ============================== */
+
+/* Control the thickness of the text.
+   Higher values produce thicker characters. */
+
 .font-normal { font-weight: 400; }
 .font-medium { font-weight: 500; }
 .font-semibold { font-weight: 600; }
 .font-bold { font-weight: 700; }
 
-/* Text alignment */
+
+/* ==============================
+   Text alignment
+   ============================== */
+
+/* Control the horizontal alignment of inline content. */
+
 .text-left {
     text-align: left;
 }
@@ -33,16 +76,30 @@ body {
     text-align: right;
 }
 
-/* Line height */
+
+/* ==============================
+   Line height
+   ============================== */
+
+/* Compact line spacing, useful for headings. */
+
 .leading-tight {
     line-height: 1.2;
 }
+
+/* Standard line spacing for paragraphs and body text. */
 
 .leading-normal {
     line-height: 1.5;
 }
 
-/* Text decoration */
+
+/* ==============================
+   Text decoration
+   ============================== */
+
+/* Add an underline to text or links. */
+
 .underline {
     text-decoration: underline;
 }

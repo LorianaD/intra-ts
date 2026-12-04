@@ -1,19 +1,45 @@
-/* Load the Inter variable font to support multiple font weights
-   without requiring separate static font files. */
+/* ==========================================================
+   CUSTOM FONTS
+   ==========================================================
+
+   Load local font files using @font-face.
+
+   The Inter variable font supports multiple font weights
+   within a single file, reducing the need to load separate
+   files for regular, medium, bold and other font weights.
+
+   Font paths are relative to this CSS file.
+*/
+
+
+/* Normal font style.
+   Supports font weights from 100 (thin) to 900 (black). */
+
 @font-face {
   font-family: "Inter";
+
   src: url("../../../public/asset/fonts/Inter/Inter-VariableFont_opsz,wght.ttf")
     format("truetype");
+
   font-style: normal;
   font-weight: 100 900;
+
+  /* Display a fallback font while Inter is loading,
+     then replace it when the custom font is available. */
   font-display: swap;
 }
 
-/* Load the italic variant to support native italic styling. */
+
+/* Italic font style.
+   Load the dedicated italic variant instead of relying
+   on an artificially generated italic style. */
+
 @font-face {
   font-family: "Inter";
+
   src: url("../../../public/asset/fonts/Inter/Inter-Italic-VariableFont_opsz,wght.ttf")
     format("truetype");
+
   font-style: italic;
   font-weight: 100 900;
   font-display: swap;

@@ -1,29 +1,75 @@
+/* ==========================================================
+   BUTTON COMPONENTS
+   ==========================================================
+
+   Reusable button styles for the entire application.
+
+   The btn class defines the common button structure.
+   Variant classes define the visual appearance.
+
+   Available variants:
+   - btn-primary
+   - btn-secondary
+   - btn-danger
+   - btn-ghost
+
+   Optional modifiers:
+   - btn-sm : smaller button.
+   - w-full : full-width button (layout utility).
+
+   Example:
+   <button type="button" class="btn btn-primary">
+       Save
+   </button>
+*/
+
+
+/* ==============================
+   Base button
+   ============================== */
+
 .btn {
+  /* Center the button content and align icons with text. */
   display: flex;
   align-items: center;
   justify-content: center;
   gap: var(--space-2);
 
+  /* Vertical and horizontal internal spacing. */
   padding: var(--space-2) var(--space-4);
 
+  /* Fit the content by default.
+     Use w-full to fill the available width. */
   width: fit-content;
 
+  /* Reserve border space for all button variants. */
   border: 1px solid transparent;
   border-radius: var(--radius-sm);
 
+  /* Shared button typography. */
   font: inherit;
   font-size: 0.875rem;
   font-weight: 600;
   text-decoration: none;
 
+  /* Interactive cursor and smooth background transitions. */
   cursor: pointer;
   transition: background-color 0.2s ease;
 }
+
+
+/* ==============================
+   Button variants
+   ============================== */
+
+/* Main action, such as saving or submitting a form. */
 
 .btn-primary {
   background: var(--color-primary);
   color: #FFFFFF;
 }
+
+/* Secondary action with a neutral surface and border. */
 
 .btn-secondary {
   background: var(--color-surface);
@@ -31,30 +77,76 @@
   border-color: var(--color-border);
 }
 
+/* Destructive action, such as deleting an item. */
+
 .btn-danger {
   background: var(--color-danger);
   color: #FFFFFF;
 }
+
+/* Low-emphasis action with a transparent background. */
 
 .btn-ghost {
   background: transparent;
   color: var(--color-primary);
 }
 
+
+/* ==============================
+   Size modifiers
+   ============================== */
+
+/* Reduce padding and font size.
+
+   Example:
+   <button class="btn btn-primary btn-sm">Edit</button>
+*/
+
 .btn-sm {
   padding: var(--space-1) var(--space-3);
   font-size: 0.75rem;
 }
+
+
+/* ==============================
+   Interactive states
+   ============================== */
+
+/* Provide a visible focus indicator, particularly
+   for users navigating with a keyboard. */
 
 .btn:focus-visible {
   outline: 2px solid var(--color-primary);
   outline-offset: 2px;
 }
 
+/* Style native disabled buttons.
+   The HTML disabled attribute prevents normal interaction. */
+
 .btn:disabled {
   opacity: 0.5;
   cursor: not-allowed;
 }
+
+
+/* ==============================
+   Icon button
+   ============================== */
+
+/* Standalone button containing only an icon.
+
+   Unlike button variants, btn-icon does not require
+   the base btn class.
+
+   Always provide an accessible name using aria-label
+   when the button has no visible text.
+
+   Example:
+   <button type="button" class="btn-icon"
+           aria-label="Show password">
+       <img src="eye.svg" alt="">
+   </button>
+*/
 
 .btn-icon {
     display: inline-flex;
