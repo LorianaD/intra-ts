@@ -1,7 +1,34 @@
+/* ==========================================================
+   DIVIDER COMPONENTS
+   ==========================================================
+
+   Visually separate content or interface sections.
+
+   Two available patterns:
+   - divider: a simple horizontal line.
+   - divider-text: a horizontal separator containing text.
+
+   Simple divider example:
+   <div class="divider"></div>
+
+   Divider with text example:
+   <div class="divider-text">
+       <div class="divider"></div>
+       <span>or</span>
+       <div class="divider"></div>
+   </div>
+*/
+
+
+/* Simple horizontal line using the shared border color. */
+
 .divider {
     height: 1px;
     background-color: var(--color-border);
 }
+
+
+/* Align the separator lines and text horizontally. */
 
 .divider-text {
     display: flex;
@@ -10,6 +37,10 @@
     color: var(--color-text-muted);
     font-size: 0.875rem;
 }
+
+
+/* Allow both separator lines to grow equally
+   and fill the remaining available space. */
 
 .divider-text .divider {
     flex: 1;

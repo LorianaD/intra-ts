@@ -1,11 +1,39 @@
-/* Border */
+/* ==========================================================
+   VISUAL EFFECT UTILITIES
+   ==========================================================
+
+   Customize borders, rounded corners, shadows,
+   overflow behavior and cursor appearance.
+
+   Example:
+   <div class="bk-white border rounded-lg shadow-md p-4">
+       Card content
+   </div>
+*/
+
+
+/* ==============================
+   Borders
+   ============================== */
+
+/* Apply a standard 1px solid border. */
+
 .border {
     border: 1px solid var(--color-border);
 }
 
+/* Remove the border. */
+
 .border-0 {
     border: 0;
 }
+
+/* Change the color of an existing border.
+   These classes do not create a visible border by themselves.
+
+   Example:
+   <div class="border border-primary">Content</div>
+*/
 
 .border-primary {
     border-color: var(--color-primary);
@@ -15,43 +43,80 @@
     border-color: var(--color-danger);
 }
 
-/* Border radius */
+
+/* ==============================
+   Border radius
+   ============================== */
+
+/* Apply small rounded corners. */
+
 .rounded-sm {
     border-radius: var(--radius-sm);
 }
 
+/* Apply large rounded corners. */
+
 .rounded-lg {
     border-radius: var(--radius-lg);
 }
+
+/* Round only the top-left and top-right corners. */
 
 .rounded-t-lg {
     border-top-left-radius: var(--radius-lg);
     border-top-right-radius: var(--radius-lg);
 }
 
+/* Apply medium rounded corners. */
+
 .rounded {
     border-radius: var(--radius-md);
 }
+
+/* Create circular elements when width and height are equal,
+   or pill-shaped elements when dimensions are different. */
 
 .rounded-full {
     border-radius: var(--radius-full);
 }
 
-/* Shadows */
+
+/* ==============================
+   Shadows
+   ============================== */
+
+/* Apply the shared medium shadow.
+   Useful for cards, dropdowns and elevated surfaces. */
+
 .shadow-md {
     box-shadow: var(--shadow-md);
 }
 
-/* Overflow */
+
+/* ==============================
+   Overflow
+   ============================== */
+
+/* Clip content extending outside the element. */
+
 .overflow-hidden {
     overflow: hidden;
 }
+
+/* Enable scrolling when content exceeds the available space. */
 
 .overflow-auto {
     overflow: auto;
 }
 
-/* Cursor */
+
+/* ==============================
+   Cursor
+   ============================== */
+
+/* Display a pointer cursor.
+   This does not add click behavior to an element. */
+
 .cursor-pointer {
     cursor: pointer;
 }

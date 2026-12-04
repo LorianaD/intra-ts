@@ -1,10 +1,39 @@
+/* ==========================================================
+   INTRAVERSE - CUSTOM CSS FRAMEWORK
+   ==========================================================
+
+   This file is the main entry point of the CSS framework.
+
+   Import this file into every HTML page to access all shared
+   styles, design tokens, components and utility classes.
+
+   HTML example:
+   <link rel="stylesheet" href="./src/styles/main.css" />
+
+   Import order matters:
+   1. Base: global styles and design tokens.
+   2. Components: reusable interface elements.
+   3. Utilities: small classes used to customize elements.
+
+   Page-specific styles should be loaded separately, after
+   this main stylesheet.
+*/
+
+
 /* ==============================
    Base
    ============================== */
 
+/* Load custom fonts. */
 @import url("./base/fonts.css");
+
+/* Define shared design tokens: colors, spacing, radius, etc. */
 @import url("./base/variables.css");
+
+/* Remove unwanted default browser styles. */
 @import url("./base/reset.css");
+
+/* Define global typography and text utility classes. */
 @import url("./base/typography.css");
 
 
@@ -12,16 +41,31 @@
    Components
    ============================== */
 
+/* Reusable button styles and variants. */
 @import url("./components/buttons.css");
+
+/* Reusable form fields, labels and validation states. */
 @import url("./components/forms.css");
+
+/* Reusable horizontal separators. */
 @import url("./components/dividers.css");
+
 
 /* ==============================
    Utilities
    ============================== */
 
+/* Display, Flexbox, Grid, positioning and dimensions. */
 @import url("./utilities/layout.css");
+
+/* Padding, margin and gap utilities. */
 @import url("./utilities/spacing.css");
+
+/* Borders, border radius, shadows and visual effects. */
 @import url("./utilities/effects.css");
+
+/* Background colors, text colors and gradients. */
 @import url("./utilities/colors.css");
+
+/* Responsive utilities for different screen sizes. */
 @import url("./utilities/responsive.css");

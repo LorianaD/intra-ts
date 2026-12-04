@@ -1,4 +1,36 @@
-/* Padding */
+/* ==========================================================
+   SPACING UTILITIES
+   ==========================================================
+
+   Control spacing using the shared scale in variables.css.
+
+   Naming conventions:
+   - p-*   : padding on all sides.
+   - px-*  : horizontal padding.
+   - py-*  : vertical padding.
+   - m-*   : margin on all sides.
+   - mt-*  : top margin.
+   - mb-*  : bottom margin.
+   - mx-*  : horizontal margin.
+   - my-*  : vertical margin.
+   - gap-* : spacing between layout items.
+
+   The number refers to a design token, not a pixel value.
+
+   Example:
+   <div class="flex flex-col p-4 gap-2">
+       Content
+   </div>
+*/
+
+
+/* ==============================
+   Padding
+   ============================== */
+
+/* Padding creates space inside an element,
+   between its content and its border. */
+
 .p-1 {
     padding: var(--space-1);
 }
@@ -31,7 +63,18 @@
     padding: var(--space-8);
 }
 
-/* Horizontal padding */
+
+/* ==============================
+   Horizontal padding
+   ============================== */
+
+/* padding-inline controls the start and end sides
+   of the inline axis (left and right in horizontal text).
+
+   Example:
+   <div class="px-4">Content</div>
+*/
+
 .px-4 {
   padding-inline: var(--space-4);
 }
@@ -48,7 +91,14 @@
     padding-inline: var(--space-8);
 }
 
-/* Vertical padding */
+
+/* ==============================
+   Vertical padding
+   ============================== */
+
+/* padding-block controls the start and end sides
+   of the block axis (top and bottom in horizontal text). */
+
 .py-2 {
   padding-block: var(--space-2);
 }
@@ -73,7 +123,13 @@
     padding-block: var(--space-8);
 }
 
-/* Margin */
+
+/* ==============================
+   Margin
+   ============================== */
+
+/* Margin creates space outside an element's border. */
+
 .m-4 {
     margin: var(--space-4);
 }
@@ -90,19 +146,42 @@
     margin-bottom: var(--space-4);
 }
 
+/* Automatically distribute available space around an element.
+   The result depends on the surrounding layout. */
+
 .m-auto {
     margin: auto;
 }
+
+/* Commonly used to horizontally center a block
+   with a constrained width. */
 
 .mx-auto {
     margin-inline: auto;
 }
 
+/* Automatic margins along the block axis.
+   Vertical centering depends on the layout context. */
+
 .my-auto {
     margin-block: auto;
 }
 
-/* Gap */
+
+/* ==============================
+   Gap
+   ============================== */
+
+/* Add consistent spacing between Flexbox or Grid items
+   without adding extra margins around the container.
+
+   Example:
+   <div class="flex items-center gap-2">
+       <span>Icon</span>
+       <span>Label</span>
+   </div>
+*/
+
 .gap-1 {
     gap: var(--space-1);
 }

@@ -1,19 +1,51 @@
+/* ==========================================================
+   DESIGN TOKENS
+   ==========================================================
+
+   CSS custom properties centralize the visual identity
+   of the application.
+
+   Variables declared in :root are available throughout
+   the entire document.
+
+   Use var(--variable-name) to access a variable.
+
+   Example:
+   background-color: var(--color-primary);
+
+   Always reuse existing variables before introducing
+   new colors, spacing values or border radius values.
+*/
+
 :root {
-  /* Colors */
+  /* ==============================
+     Brand and interface colors
+     ============================== */
+
   --color-primary: #0070E0;
   --color-secondary: #FF7A45;
+
+  /* Page background, component surfaces and borders. */
   --color-background: #F5F7FB;
   --color-surface: #FFFFFF;
   --color-border: #E4E7EE;
 
+  /* Main text and secondary information. */
   --color-text-primary: #111827;
   --color-text-muted: #6B7280;
 
+  /* Semantic colors used for feedback and status messages. */
   --color-success: #12A150;
   --color-danger: #E5484D;
   --color-warning: #F5A524;
 
-  /* Gradients */
+
+  /* ==============================
+     Gradients
+     ============================== */
+
+  /* Brand gradient with semi-transparent colors.
+     Can be placed over a background image. */
   --gradient-brand: linear-gradient(
       135deg,
       rgba(6, 48, 107, 0.50) 0%,
@@ -21,30 +53,76 @@
       rgba(255, 122, 69, 0.50) 130%
   );
 
-  /* Large border radius */
+
+  /* Large border radius for larger interface elements. */
   --radius-lg: 1.5rem;
 
-  /* Spacing - 4px scale */
-  --space-1: 0.25rem;
-  --space-2: 0.5rem;
-  --space-3: 0.75rem;
-  --space-4: 1rem;
-  --space-5: 1.5rem;
-  --space-6: 2rem;
-  --space-7: 3rem;
-  --space-8: 4rem;
 
-  /* Border radius */
-  --radius-sm: 0.5rem;
-  --radius-md: 0.75rem;
-  --radius-full: 9999px;
+  /* ==============================
+     Spacing scale
+     ============================== */
 
-  /* Shadows */
+  /* Spacing values based on multiples of 4px,
+     assuming a default root font size of 16px.
+
+     These variables are shared by padding, margin,
+     gap, width and height utilities.
+
+     The scale is progressive, not strictly linear.
+     For example, space-5 represents 24px, not 20px. */
+
+  --space-1: 0.25rem; /* 4px */
+  --space-2: 0.5rem;  /* 8px */
+  --space-3: 0.75rem; /* 12px */
+  --space-4: 1rem;    /* 16px */
+  --space-5: 1.5rem;  /* 24px */
+  --space-6: 2rem;    /* 32px */
+  --space-7: 3rem;    /* 48px */
+  --space-8: 4rem;    /* 64px */
+
+
+  /* ==============================
+     Border radius
+     ============================== */
+
+  --radius-sm: 0.5rem;   /* Small rounded corners. */
+  --radius-md: 0.75rem;  /* Medium rounded corners. */
+  --radius-full: 9999px; /* Pill-shaped or circular elements. */
+
+
+  /* ==============================
+     Shadows
+     ============================== */
+
+  /* Horizontal offset, vertical offset, blur and color. */
   --shadow-md: 0 4px 12px rgb(17 24 39 / 8%);
 
-  /* Typography */
+
+  /* ==============================
+     Typography
+     ============================== */
+
+  /* Inter is the main font.
+     Arial and sans-serif are fallback fonts. */
   --font-family: "Inter", Arial, sans-serif;
 }
+
+
+/* ==========================================================
+   DARK THEME
+   ==========================================================
+
+   Override selected design tokens when the theme-dark
+   class is applied to the root HTML element.
+
+   HTML example:
+   <html lang="fr" class="theme-dark">
+
+   Components using CSS variables automatically receive
+   the updated values without duplicating their styles.
+
+   Variables not overridden here keep their default values.
+*/
 
 :root.theme-dark {
   --color-background: #0E1220;
