@@ -1,3 +1,23 @@
+/* ==========================================================
+   CSS RESET
+   ==========================================================
+
+   Browsers apply default styles to HTML elements.
+
+   This file removes or normalizes selected default styles
+   to provide a consistent foundation for the framework.
+*/
+
+
+/* Apply the reset to all elements and pseudo-elements.
+
+   border-box includes padding and borders in the declared
+   width and height of an element.
+
+   Remove default margins and padding to control spacing
+   using the framework's utility classes.
+*/
+
 *,
 *::before,
 *::after {
@@ -6,10 +26,23 @@
     padding: 0;
 }
 
+
+/* Remove the default link underline.
+   Links inherit the text color of their parent element.
+
+   Use text color and underline utilities when needed. */
+
 a {
     text-decoration: none;
     color: inherit;
 }
+
+
+/* Form controls do not always inherit typography
+   from their parent by default.
+
+   font: inherit ensures consistent typography across
+   buttons, inputs, select elements and textareas. */
 
 button,
 input,
@@ -17,6 +50,18 @@ select,
 textarea {
     font: inherit;
 }
+
+
+/* Make images fill their container.
+
+   display: block removes the default inline image gap.
+
+   object-fit: contain preserves the original aspect ratio
+   without cropping the image.
+
+   Use a sized container to control image dimensions.
+   Use object-cover when cropping is preferred.
+*/
 
 img {
     display: block;

@@ -1,57 +1,151 @@
-/* Form group */
+/* ==========================================================
+   FORM COMPONENTS
+   ==========================================================
+
+   Reusable styles for labels, inputs, checkboxes,
+   validation messages and input groups.
+
+   Standard input example:
+
+   <div class="form-group">
+       <label for="email" class="form-label">Email</label>
+       <input type="email" id="email" class="form-input">
+   </div>
+
+   Input with icon example:
+
+   <div class="input-group">
+       <div class="size-5 shrink-0">
+           <img src="email.svg" alt="">
+       </div>
+       <input type="email" class="form-input"
+              aria-label="Email">
+   </div>
+
+   These classes control the visual appearance only.
+   Form validation and submission logic must be handled
+   separately using HTML, TypeScript and the backend.
+*/
+
+
+/* ==============================
+   Form group
+   ============================== */
+
+/* Group a label, its input and optional error message
+   in a vertical layout with consistent spacing. */
+
 .form-group {
     display: flex;
     flex-direction: column;
     gap: var(--space-2);
 }
 
-/* Label */
+
+/* ==============================
+   Label
+   ============================== */
+
+/* Shared label typography.
+
+   Associate labels with inputs using matching
+   for and id attributes in HTML. */
+
 .form-label {
     font-size: 0.875rem;
     font-weight: 500;
 }
 
-/* Input */
+
+/* ==============================
+   Standard input
+   ============================== */
+
 .form-input {
+    /* Fill the available width.
+       min-width: 0 allows the input to shrink inside
+       constrained Flexbox or Grid layouts. */
     width: 100%;
     min-width: 0;
     padding: var(--space-3);
 
+    /* Theme-aware background and text colors. */
     background-color: var(--color-surface);
     color: var(--color-text-primary);
 
     border: 1px solid var(--color-border);
     border-radius: var(--radius-sm);
 
+    /* Replace the default outline with a custom focus state. */
     outline: none;
     font: inherit;
 
+    /* Animate border and shadow changes. */
     transition: border-color 0.2s ease,
                 box-shadow 0.2s ease;
 }
+
+
+/* Style placeholder text without changing entered text. */
 
 .form-input::placeholder {
     color: var(--color-text-muted);
 }
 
-/* Focus */
+
+/* ==============================
+   Focus state
+   ============================== */
+
+/* Highlight the active input using a colored border
+   and a subtle surrounding shadow. */
+
 .form-input:focus {
     border-color: var(--color-primary);
     box-shadow: 0 0 0 3px rgb(0 112 224 / 12%);
 }
 
-/* Error */
+
+/* ==============================
+   Error state
+   ============================== */
+
+/* Apply an error border, including while focused.
+
+   Add this class when validation detects an error.
+
+   Example:
+   <input class="form-input form-input-error"
+          aria-invalid="true">
+*/
+
 .form-input-error,
 .form-input-error:focus {
     border-color: var(--color-danger);
 }
+
+
+/* Display a validation error message below the input.
+
+   Use aria-describedby to associate the message
+   with its corresponding input when appropriate. */
 
 .form-error {
     color: var(--color-danger);
     font-size: 0.75rem;
 }
 
-/* Input with icons */
+
+/* ==============================
+   Input with icons
+   ============================== */
+
+/* Shared container for an input and additional elements,
+   such as leading icons or password visibility buttons.
+
+   The container provides the visible border and padding.
+*/
+
 .input-group {
     display: flex;
     align-items: center;
@@ -69,6 +163,16 @@
                 box-shadow 0.2s ease;
 }
 
+
+/* Override the standard input appearance when the input
+   is placed inside an input-group.
+
+   Remove the inner border and padding to avoid
+   displaying two separate input containers.
+
+   flex: 1 allows the input to fill the remaining space.
+*/
+
 .input-group .form-input {
     flex: 1;
     padding: 0;
@@ -78,15 +182,41 @@
     box-shadow: none;
 }
 
+
+/* Highlight the entire group when the input or another
+   focusable element inside the group receives focus.
+
+   :focus-within matches an element when it or one of
+   its descendants has focus.
+*/
+
 .input-group:focus-within {
     border-color: var(--color-primary);
     box-shadow: 0 0 0 3px rgb(0 112 224 / 12%);
 }
 
+
+/* Error state for grouped inputs.
+
+   Apply input-group-error to the outer container,
+   not only form-input-error to the inner input.
+*/
+
 .input-group-error,
 .input-group-error:focus-within {
     border-color: var(--color-danger);
 }
+
+
+/* ==============================
+   Checkbox
+   ============================== */
+
+/* Customize native checkboxes while preserving
+   their standard browser behavior.
+
+   accent-color controls the native selected color.
+*/
 
 .form-checkbox {
     width: var(--space-4);

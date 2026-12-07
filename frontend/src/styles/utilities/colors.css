@@ -1,4 +1,27 @@
-/* Background colors */
+/* ==========================================================
+   COLOR UTILITIES
+   ==========================================================
+
+   Apply background and text colors directly in HTML.
+
+   Most colors reference design tokens from variables.css,
+   ensuring visual consistency and dark theme compatibility.
+
+   Naming conventions:
+   - bk-*   : background colors.
+   - text-* : text colors.
+
+   Example:
+   <div class="bk-primary text-white p-4">
+       Content
+   </div>
+*/
+
+
+/* ==============================
+   Background colors
+   ============================== */
+
 .bk-primary {
     background-color: var(--color-primary);
 }
@@ -7,14 +30,19 @@
     background-color: var(--color-secondary);
 }
 
+/* Application background.
+   The actual color changes with the active theme. */
 .bk-gray {
     background-color: var(--color-background);
 }
 
+/* Component surface, useful for cards and panels.
+   This color is not necessarily white in dark mode. */
 .bk-white {
     background-color: var(--color-surface);
 }
 
+/* Semantic background colors for status and feedback. */
 .bk-success {
     background-color: var(--color-success);
 }
@@ -31,12 +59,21 @@
     background-color: var(--color-border);
 }
 
-/* Gradients */
+
+/* ==============================
+   Gradients
+   ============================== */
+
+/* Apply the shared brand gradient as a background image. */
 .bk-gradient-brand {
     background-image: var(--gradient-brand);
 }
 
-/* Text colors */
+
+/* ==============================
+   Text colors
+   ============================== */
+
 .text-primary {
     color: var(--color-primary);
 }
@@ -45,18 +82,22 @@
     color: var(--color-secondary);
 }
 
+/* Standard text color based on the active theme. */
 .text-default {
     color: var(--color-text-primary);
 }
 
+/* Secondary information, descriptions and captions. */
 .text-muted {
     color: var(--color-text-muted);
 }
 
+/* Fixed white color, independent of the active theme. */
 .text-white {
     color: #FFFFFF;
 }
 
+/* Semantic text colors for status and feedback messages. */
 .text-success {
     color: var(--color-success);
 }

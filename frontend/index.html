@@ -1,28 +1,88 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
+    <!-- Defines the character encoding to support French accents
+         and other special characters. -->
     <meta charset="UTF-8" />
+
+    <!-- Ensures that the page adapts correctly to mobile devices
+         by matching the viewport width to the device width. -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
     <title>IntraVerse - Connexion</title>
 
+    <!-- ======================================================
+         STYLESHEETS
+         ====================================================== -->
+
+    <!-- Main stylesheet of the custom CSS framework.
+         It provides shared variables, base styles, utility classes
+         and reusable components for the entire application. -->
     <link rel="stylesheet" href="./src/styles/main.css" />
+
+    <!-- Page-specific stylesheet.
+         Contains styles that are only used on the login page.
+         It is loaded after the main stylesheet. -->
     <link rel="stylesheet" href="./src/styles/pages/login.css" />
 
+    <!-- ======================================================
+         SCRIPTS
+         ====================================================== -->
+
+    <!-- Loads the JavaScript file compiled from login.ts.
+         Browsers execute JavaScript, not TypeScript directly.
+         Module scripts are deferred by default, allowing the HTML
+         document to be parsed before the script is executed. -->
     <script type="module" src="./dist/scripts/login.js"></script>
 </head>
 <body>
+
+    <!-- Main content of the login page.
+         Contains the authentication section and campus presentation.
+         The login-page class controls the page-specific layout. -->
     <main class="login-page">
 
-        <!-- Login section -->
+        <!-- ======================================================
+             LOGIN SECTION
+             ====================================================== -->
+
+        <!-- Authentication area.
+
+             Custom page class:
+             - login-section: specific styles for this section.
+
+             Utility classes:
+             - flex: enables Flexbox.
+             - flex-col: arranges children vertically.
+             - justify-between: distributes available vertical space
+               between the logo, login content and footer.
+             - gap-8: applies spacing between direct children. -->
         <section class="login-section flex flex-col justify-between gap-8">
 
-            <!-- Logo -->
+            <!-- ==================================================
+                 LOGO
+                 ================================================== -->
+
+            <!-- Displays the application logo and brand name.
+                 items-center vertically aligns the children
+                 inside this horizontal flex container.
+                 gap-2 adds spacing between the image and text. -->
             <div class="login-logo flex items-center gap-2">
+
+                <!-- Logo image container.
+                     size-6 controls both width and height.
+                     shrink-0 prevents Flexbox from shrinking it.
+                     rounded-sm applies a small border radius.
+                     overflow-hidden hides content outside the container. -->
                 <div class="size-6 shrink-0 rounded-sm overflow-hidden">
+
+                    <!-- Empty alt attribute because the brand name
+                         is already displayed next to the image. -->
                     <img src="./public/asset/images/logo-website.png" alt="">
                 </div>
 
+                <!-- Brand name and subtitle arranged vertically.
+                     leading-tight reduces the line height. -->
                 <div class="flex flex-col leading-tight">
                     <span class="text-lg font-bold">
                         IntraVersa<span class="text-secondary">_</span>
@@ -33,13 +93,27 @@
                 </div>
             </div>
 
-            <!-- Login content -->
+            <!-- ==================================================
+                 LOGIN CONTENT
+                 ================================================== -->
+
+            <!-- Groups the introduction, authentication options
+                 and login form in a vertical flex container. -->
             <div class="login-content flex flex-col gap-6">
 
-                <!-- Introduction -->
+                <!-- ==============================================
+                     INTRODUCTION
+                     ============================================== -->
+
+                <!-- Responsive introduction.
+                     Different text and font sizes are displayed
+                     depending on the screen width. -->
                 <div class="flex flex-col gap-2">
 
-                    <!-- Desktop -->
+                    <!-- Desktop version.
+                         hidden: hides the element by default.
+                         md:block: displays the element from the
+                         medium breakpoint defined in responsive.css. -->
                     <div class="hidden md:block">
                         <h1 class="text-3xl font-bold leading-tight">
                             Bon retour parmi nous
@@ -51,7 +125,14 @@
                         </p>
                     </div>
 
-                    <!-- Mobile -->
+                    <!-- Mobile version.
+                         block: displays the element by default.
+                         md:hidden: hides the element from the
+                         medium breakpoint.
+
+                         This follows a mobile-first approach:
+                         default styles target small screens, while
+                         responsive classes adapt larger screens. -->
                     <div class="block md:hidden">
                         <h1 class="text-2xl font-bold leading-tight">
                             Bon retour
@@ -63,8 +144,24 @@
                     </div>
                 </div>
 
-                <!-- Google authentication -->
+                <!-- ==============================================
+                     GOOGLE AUTHENTICATION
+                     ============================================== -->
+
+                <!-- Google sign-in button.
+                     btn: applies shared button styles.
+                     btn-secondary: applies the secondary variant.
+                     w-full: makes the button fill its container.
+
+                     type="button" defines a regular button
+                     that does not submit a form.
+
+                     The authentication behavior must be handled
+                     separately by the application. -->
                 <button type="button" class="btn btn-secondary w-full">
+
+                    <!-- Decorative Google icon.
+                         shrink-0 preserves the icon dimensions. -->
                     <div class="size-5 shrink-0">
                         <img src="./public/asset/images/icons/google-icon.svg" alt="">
                     </div>
@@ -74,35 +171,83 @@
                     </span>
                 </button>
 
-                <!-- Divider -->
+                <!-- ==============================================
+                     AUTHENTICATION DIVIDER
+                     ============================================== -->
+
+                <!-- Visual separator between Google authentication
+                     and traditional email/password authentication.
+
+                     divider-text and divider are reusable components
+                     defined in components/dividers.css. -->
                 <div class="divider-text">
+
+                    <!-- Left horizontal line. -->
                     <div class="divider"></div>
 
+                    <!-- Divider text displayed on larger screens. -->
                     <span class="login-desktop-divider">
                         ou avec ton e-mail
                     </span>
 
+                    <!-- Shorter divider text for mobile screens. -->
                     <span class="login-mobile-divider">
                         ou
                     </span>
 
+                    <!-- Right horizontal line. -->
                     <div class="divider"></div>
                 </div>
 
-                <!-- Login form -->
+                <!-- ==============================================
+                     LOGIN FORM
+                     ============================================== -->
+
+                <!-- Authentication form.
+                     method="post" sends form data in the request body
+                     instead of adding it to the URL.
+
+                     The form is arranged vertically using Flexbox.
+                     gap-4 adds spacing between its direct children.
+
+                     HTTPS and server-side validation are required
+                     to securely handle authentication credentials. -->
                 <form method="post" class="flex flex-col gap-4">
 
-                    <!-- Email -->
+                    <!-- ==========================================
+                         EMAIL FIELD
+                         ========================================== -->
+
+                    <!-- form-group is a reusable component that
+                         groups a label and its associated input. -->
                     <div class="form-group">
+
+                        <!-- The for attribute connects this label
+                             to the input with id="email".
+                             Clicking the label focuses the input. -->
                         <label for="email" class="form-label">
                             Adresse e-mail
                         </label>
 
+                        <!-- input-group visually groups the icon
+                             and input inside a shared container. -->
                         <div class="input-group">
+
+                            <!-- Decorative email icon. -->
                             <div class="size-5 shrink-0">
                                 <img src="./public/asset/images/icons/email-icon.svg" alt="">
                             </div>
 
+                            <!-- Email input attributes:
+                                 - type: enables native email validation.
+                                 - name: identifies the submitted value.
+                                 - id: uniquely identifies the element.
+                                 - class: applies reusable input styles.
+                                 - placeholder: displays an input hint.
+                                 - autocomplete: helps password managers
+                                   identify the account username.
+                                 - required: prevents normal form
+                                   submission when the field is empty. -->
                             <input
                                 type="email"
                                 name="email"
@@ -115,23 +260,46 @@
                         </div>
                     </div>
 
-                    <!-- Password -->
+                    <!-- ==========================================
+                         PASSWORD FIELD
+                         ========================================== -->
+
                     <div class="form-group">
+
+                        <!-- Places the password label and recovery
+                             link on the same horizontal row.
+
+                             justify-between distributes the available
+                             space between both elements. -->
                         <div class="flex items-center justify-between">
                             <label for="password" class="form-label">
                                 Mot de passe
                             </label>
 
+                            <!-- Password recovery link for desktop.
+                                 href="#" is a temporary placeholder
+                                 until the recovery page is implemented. -->
                             <a href="#" class="login-desktop-forgot text-primary text-sm font-medium">
                                 Mot de passe oublié ?
                             </a>
                         </div>
 
+                        <!-- Groups the lock icon, password input
+                             and password visibility button. -->
                         <div class="input-group">
+
+                            <!-- Decorative lock icon. -->
                             <div class="size-5 shrink-0">
                                 <img src="./public/asset/images/icons/lock-icon.svg" alt="">
                             </div>
 
+                            <!-- Password input.
+                                 type="password" masks the entered text.
+                                 autocomplete="current-password" helps
+                                 password managers identify an existing
+                                 account password.
+
+                                 Masking the password does not encrypt it. -->
                             <input
                                 type="password"
                                 name="password"
@@ -142,6 +310,15 @@
                                 required
                             >
 
+                            <!-- Password visibility toggle.
+                                 The id allows the login script to
+                                 select this button and handle clicks.
+
+                                 type="button" prevents the button
+                                 from submitting the login form.
+
+                                 aria-label provides an accessible name
+                                 because the button contains only an icon. -->
                             <button
                                 type="button"
                                 id="toggle-password"
@@ -155,8 +332,19 @@
                         </div>
                     </div>
 
-                    <!-- Remember me -->
+                    <!-- ==========================================
+                         REMEMBER ME
+                         ========================================== -->
+
+                    <!-- Optional persistent session preference.
+                         The checkbox collects the user's choice.
+                         Session persistence must be implemented
+                         separately by the authentication system. -->
                     <div class="login-remember flex items-center gap-3">
+
+                        <!-- Checkbox with reusable component styles.
+                             An unchecked checkbox is not included
+                             in a standard HTML form submission. -->
                         <input
                             type="checkbox"
                             name="rememberMe"
@@ -164,17 +352,36 @@
                             class="form-checkbox"
                         >
 
+                        <!-- The label is connected to the checkbox,
+                             allowing the user to toggle it by clicking
+                             either the checkbox or the text.
+
+                             cursor-pointer displays a pointer cursor
+                             when hovering over the label. -->
                         <label for="rememberMe" class="text-sm cursor-pointer">
                             Se souvenir de moi
                         </label>
                     </div>
 
-                    <!-- Submit -->
+                    <!-- ==========================================
+                         FORM SUBMISSION
+                         ========================================== -->
+
+                    <!-- Main authentication button.
+                         type="submit" triggers form submission
+                         after native browser validation.
+
+                         btn-primary applies the primary button variant.
+                         w-full fills the available container width. -->
                     <button type="submit" class="btn btn-primary w-full">
                         Se connecter
                     </button>
 
-                    <!-- Mobile forgot password -->
+                    <!-- Mobile password recovery link.
+                         Its position differs from the desktop version
+                         to improve the layout on smaller screens.
+
+                         Visibility is controlled by the page stylesheet. -->
                     <a href="#" class="login-mobile-forgot text-primary text-sm font-semibold text-center">
                         Mot de passe oublié ?
                     </a>
@@ -182,7 +389,15 @@
                 </form>
             </div>
 
-            <!-- Footer -->
+            <!-- ==================================================
+                 LOGIN FOOTER
+                 ================================================== -->
+
+            <!-- Displays copyright and informational text.
+                 text-xs applies a small font size.
+                 text-muted applies a less prominent text color.
+                 justify-between places the content at opposite ends
+                 of the horizontal flex container. -->
             <footer class="login-footer flex items-center justify-between gap-3 text-xs text-muted">
                 <span>
                     © 2026 LaPlateforme_ · Campus Marseille
@@ -194,11 +409,25 @@
             </footer>
         </section>
 
-        <!-- Campus presentation -->
+        <!-- ======================================================
+             CAMPUS PRESENTATION
+             ====================================================== -->
+
+        <!-- Secondary section presenting the campus and the
+             main features of the IntraVerse application.
+
+             The login-hero class controls the page-specific
+             presentation and responsive layout. -->
         <section class="login-hero">
             <div class="flex flex-col gap-4">
 
-                <!-- Campus notice -->
+                <!-- ==============================================
+                     CAMPUS NOTICE
+                     ============================================== -->
+
+                <!-- Displays information about the new campus.
+                     The icon and text are horizontally aligned
+                     using Flexbox utility classes. -->
                 <div class="flex items-center gap-2">
                     <div class="size-4 shrink-0">
                         <img src="./public/asset/images/icons/notice-icon.svg" alt="">
@@ -209,14 +438,34 @@
                     </span>
                 </div>
 
-                <!-- Title -->
+                <!-- ==============================================
+                     PRESENTATION TITLE
+                     ============================================== -->
+
+                <!-- Secondary heading describing the application.
+                     h2 maintains the semantic heading hierarchy.
+                     text-4xl applies a large font size.
+                     font-bold increases the font weight.
+                     leading-tight reduces the line height. -->
                 <h2 class="text-4xl font-bold leading-tight">
                     Un seul endroit pour tes projets,
                     tes rendus et tes compétences.
                 </h2>
 
-                <!-- Features -->
+                <!-- ==============================================
+                     APPLICATION FEATURES
+                     ============================================== -->
+
+                <!-- Displays the main application features.
+
+                     flex-wrap allows feature items to move onto
+                     another line when there is not enough space.
+
+                     Each feature uses its own flex container
+                     to align a decorative check icon with its text. -->
                 <div class="flex items-center flex-wrap gap-4">
+
+                    <!-- Feature: real-time submission tracking. -->
                     <div class="flex items-center gap-2">
                         <div class="size-4 shrink-0">
                             <img src="./public/asset/images/icons/check-icon.svg" alt="">
@@ -227,6 +476,7 @@
                         </span>
                     </div>
 
+                    <!-- Feature: feedback from teachers. -->
                     <div class="flex items-center gap-2">
                         <div class="size-4 shrink-0">
                             <img src="./public/asset/images/icons/check-icon.svg" alt="">
@@ -237,6 +487,7 @@
                         </span>
                     </div>
 
+                    <!-- Feature: RNCP competency tracking. -->
                     <div class="flex items-center gap-2">
                         <div class="size-4 shrink-0">
                             <img src="./public/asset/images/icons/check-icon.svg" alt="">

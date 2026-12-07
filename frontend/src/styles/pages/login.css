@@ -1,6 +1,45 @@
+/* ==========================================================
+   LOGIN PAGE
+   ==========================================================
+
+   This stylesheet contains styles specific to the login page.
+
+   Shared styles such as buttons, inputs, typography and
+   spacing are provided by the custom CSS framework.
+
+   Only page-specific layouts and visual behavior
+   should be defined here.
+
+   Desktop layout:
+   - Login section: 42% of the available width.
+   - Campus presentation: 58% of the available width.
+
+   Tablet layout:
+   - Both sections use 50% of the available width.
+
+   Mobile layout:
+   - Single-column authentication interface.
+   - Campus image displayed behind the logo.
+   - Desktop-only elements are hidden.
+
+   Load this stylesheet after main.css so that page-specific
+   rules can override shared styles when appropriate.
+*/
+
+
 /* =========================
    Login page
    ========================= */
+
+/* Create the main horizontal Flexbox layout.
+
+   100vh provides a fallback for older browsers.
+   100dvh uses the dynamic viewport height, adapting
+   to changes in mobile browser interface visibility.
+
+   min-height allows the page to grow if content
+   exceeds the viewport height.
+*/
 
 .login-page {
     display: flex;
@@ -8,9 +47,16 @@
     min-height: 100dvh;
 }
 
+
 /* =========================
    Login section
    ========================= */
+
+/* Left authentication panel on desktop.
+
+   The remaining Flexbox properties are provided
+   by utility classes directly in the HTML.
+*/
 
 .login-section {
     width: 42%;
@@ -18,45 +64,79 @@
     background-color: var(--color-surface);
 }
 
+
+/* Limit the width of the authentication content
+   to keep the form readable on larger screens.
+
+   Automatic inline margins center the content
+   horizontally within the login section.
+*/
+
 .login-content {
     width: 100%;
     max-width: 500px;
     margin-inline: auto;
 }
 
+
+/* Add spacing above paragraphs inside the desktop
+   and mobile title containers when these classes are used. */
+
 .login-desktop-title p,
 .login-mobile-title p {
     margin-top: var(--space-2);
 }
 
+
 /* =========================
    Campus presentation
    ========================= */
+
+/* Right presentation panel on desktop.
+
+   Display the campus background image with the brand
+   gradient layered above it.
+
+   CSS background layers are rendered in order:
+   the first background is placed above the following ones.
+*/
 
 .login-hero {
     width: 58%;
     padding: var(--space-7);
 
+    /* Place presentation content at the bottom of the panel. */
     display: flex;
     flex-direction: column;
     justify-content: flex-end;
 
     color: #FFFFFF;
 
+    /* Fallback background if the image is unavailable. */
     background-color: var(--color-primary);
 
     background-image:
         var(--gradient-brand),
         url("../../../public/asset/images/background/login-background.png");
 
+    /* Fill the panel while preserving the image aspect ratio.
+       Parts of the image may be cropped. */
     background-size: cover;
+
+    /* Keep the right side of the image visible. */
     background-position: right center;
+
+    /* Prevent the background image from repeating. */
     background-repeat: no-repeat;
 }
+
 
 /* =========================
    Mobile elements
    ========================= */
+
+/* Hide mobile-specific elements by default.
+   They become visible inside the mobile media query. */
 
 .login-mobile-title,
 .login-mobile-divider,
@@ -64,9 +144,17 @@
     display: none;
 }
 
+
 /* =========================
    Tablet
    ========================= */
+
+/* Adjust the desktop layout for smaller screens.
+
+   Both panels receive the same width and reduced padding.
+   These rules also apply to mobile widths until they are
+   overridden by the mobile media query below.
+*/
 
 @media (max-width: 1024px) {
 
@@ -82,18 +170,34 @@
 
 }
 
+
 /* =========================
    Mobile
    ========================= */
 
+/* Adapt the authentication interface for screens
+   with a viewport width of 767px or less.
+*/
+
 @media (max-width: 767px) {
+
+    /* Switch from a horizontal layout to a vertical layout. */
 
     .login-page {
         flex-direction: column;
         background: var(--color-surface);
     }
 
-    /* Login section */
+
+    /* =========================
+       Login section
+       ========================= */
+
+    /* Fill the screen width and remove desktop spacing.
+
+       Override the gap and justify-between utility classes
+       applied to the section in the HTML.
+    */
 
     .login-section {
         width: 100%;
@@ -107,7 +211,16 @@
         background-color: transparent;
     }
 
-    /* Logo */
+
+    /* =========================
+       Logo
+       ========================= */
+
+    /* Transform the logo area into a mobile visual header.
+
+       Reuse the campus background image because the
+       desktop presentation panel is hidden on mobile.
+    */
 
     .login-logo {
         min-height: 225px;
@@ -127,11 +240,27 @@
         background-repeat: no-repeat;
     }
 
+
+    /* Override the muted text color inside the mobile header
+       to improve visibility against the background image. */
+
     .login-logo .text-muted {
         color: rgb(255 255 255 / 80%);
     }
 
-    /* Login content */
+
+    /* =========================
+       Login content
+       ========================= */
+
+    /* Create a rounded authentication panel overlapping
+       the bottom of the mobile visual header.
+
+       flex: 1 allows the panel to fill remaining space.
+
+       A negative top margin moves the panel upwards,
+       creating the overlapping effect.
+    */
 
     .login-content {
         position: relative;
@@ -150,7 +279,13 @@
         border-top-right-radius: var(--radius-lg);
     }
 
-    /* Hide desktop elements */
+
+    /* =========================
+       Hide desktop elements
+       ========================= */
+
+    /* Remove desktop-only content from the mobile layout
+       to keep the authentication interface compact. */
 
     .login-hero,
     .login-footer,
@@ -161,7 +296,12 @@
         display: none;
     }
 
-    /* Show mobile elements */
+
+    /* =========================
+       Show mobile elements
+       ========================= */
+
+    /* Display mobile-specific content and controls. */
 
     .login-mobile-title,
     .login-mobile-divider,
@@ -169,7 +309,19 @@
         display: block;
     }
 
-    /* Accessible form labels */
+
+    /* =========================
+       Accessible form labels
+       ========================= */
+
+    /* Visually hide labels on mobile while keeping them
+       available to assistive technologies.
+
+       Unlike display: none, this technique preserves
+       the label in the accessibility tree in typical browsers.
+
+       Keep the for and id associations in the HTML.
+    */
 
     .login-content .form-label {
         position: absolute;
