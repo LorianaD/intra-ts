@@ -7,13 +7,12 @@ DOMAINE MÉTIER ET VISION DES DONNÉES
 
 **Equipe projet : *Loriana-Jicé***
 
-> **Document :** <u>Intraverse Domaine v0.2</u>  
+> **Document :** <u>IntraVerse Domaine</u>  
+> **Version :** V1.0  
 > **Approche :** Domain-Driven Design (langage ubiquitaire)  
 > **Auteur :** Jean-Christophe Gerace  
-> **Rédaction assistée :** Claude (mentor / rédacteur)  
-> **Dernière révision :** 05/12/2026  
-> **Documents liés :** Intraverse MCD v0.5.1, ADR Conception BDD  
-> **Statut :** version de référence  
+> **Dernière révision :** 07/12/2026  
+> **Statut :** référence  
 <br>
 
 ---
@@ -25,8 +24,7 @@ DOMAINE MÉTIER ET VISION DES DONNÉES
 Ce document décrit **ce que fait l'école** et **ce que la base de données doit permettre**. Il ne parle ni de tables, ni de code.
 
  ■ Il est la **source unique des règles métier** (`RM`). Le MCD, le MLD et le code y renvoient par leur numéro, sans les réécrire.  
- ■ Les règles sont numérotées par contexte : `RM-01` à `RM-19` pour le Cursus, `RM-20` à `RM-39` pour l'Évaluation, `RM-40` et suivantes pour le Suivi. Les trous laissent la place aux règles à venir.  
- ■ Les choix et leurs justifications sont regroupés dans le document **ADR Conception BDD**.
+ ■ Les règles sont numérotées par contexte : `RM-01` à `RM-19` pour le Cursus, `RM-20` à `RM-39` pour l'Évaluation, `RM-40` et suivantes pour le Suivi. Les trous laissent la place aux règles à venir.
 
 <u>**Légende des codes**</u>
 
@@ -37,8 +35,6 @@ Ce document décrit **ce que fait l'école** et **ce que la base de données doi
 | `US-ADM-xxx` | User Story **Administrateur / Staff**, 001 à 010 — *User Stories - Admin.pdf* |
 | `CDC` | Cahier des charges : *Intraverse - Introduction* et *Intraverse - Étape 1* |
 | `RM-xx` | Règle métier (ce document) |
-| `C-xx` | Contrainte conceptuelle (MCD) |
-| `ADR-xx` | Décision de conception (ADR Conception BDD) |
 
 <br>
 
@@ -87,9 +83,9 @@ Le domaine est découpé en trois contextes, qui sont aussi les trois niveaux du
  * **Étudiant :** apprenant inscrit dans une promotion, à plein temps ou en alternance. Il consulte ses projets, dépose et soumet ses rendus, consulte ses évaluations publiées, son état de suivi et ses appréciations.
  * **Formateur :** il encadre les étudiants des promotions qui lui sont affectées. Il crée et affecte des projets, suit les rendus, évalue, publie, rédige des appréciations.
  * **Staff :** employé des services support. Il clôt les contrats d'alternance et traitera les demandes de son service (*niveau 3*).
- * **Administrateur :** membre du staff à qui l'on confie des **droits d'administration** à plusieurs niveaux (pédagogique, management ou super-admin qui a tous les droits. Il gère les promotions, les affectations, corrige une évaluation publiée si besoin, consulte les journaux système.
+ * **Administrateur :** membre du staff à qui l'on confie un **niveau d'administration**. Il gère les promotions, les affectations, corrige une évaluation publiée si besoin, consulte les journaux système.
 
-Un même utilisateur peut cumuler plusieurs rôles. L'administrateur n'est pas un rôle de plus : c'est un **droit** porté par un membre du staff.
+Un même utilisateur peut cumuler plusieurs rôles. L'administrateur n'est pas un rôle de plus : c'est un **niveau** porté par un membre du staff. Chaque membre du staff a un seul niveau.
 
 <br>
 
@@ -105,7 +101,8 @@ Le même mot désigne la même chose partout : dans nos échanges, la documentat
  * **Étudiant :** [`student`] utilisateur inscrit à une formation comme apprenant.
  * **Formateur :** [`teacher`] utilisateur qui encadre et évalue des étudiants.
  * **Staff :** [`staff`] utilisateur employé d'un service support.
- * **Administrateur :** [`admin`] membre du staff habilité à effectuer des actions de gestion, à modifier des données ou administrer l'intranet.
+ * **Niveau d'administration :** [`admin`] niveau unique d'un membre du staff : `STD` (standard, sans droit d'administration, par défaut), `PEDAGO`, `MANAGE` ou `SUPADMIN`.
+ * **Administrateur :** membre du staff dont le niveau n'est pas `STD`.
  * **Contrat d'alternance :** [`apprentice_contract`] contrat de travail qui fait d'un étudiant un alternant. Sans contrat actif, l'étudiant est à plein temps.
  * **Titre :** [`graduation`] diplôme visé : titre RNCP ou certification propre à l'école.
  * **Compétence :** [`skill`] savoir-faire du référentiel d'un titre.
@@ -144,7 +141,7 @@ Le même mot désigne la même chose partout : dans nos échanges, la documentat
 |---|---|---|
 | RM-01 | Un utilisateur possède une identité unique, associée à son adresse email. | CDC |
 | RM-02 | Un utilisateur est étudiant, formateur et/ou staff. Il possède au moins un de ces rôles et peut les cumuler. | CDC |
-| RM-03 | Un administrateur est un membre du staff à qui l'on a donné le droit d'administration. Ce droit se donne et se retire sans changer le rôle. | US-ADM-001 à 010 |
+| RM-03 | Chaque membre du staff a un et un seul niveau d'administration : STD (par défaut), PEDAGO, MANAGE ou SUPADMIN. Les niveaux ne se cumulent pas. Le niveau se change sans changer le rôle. Une même action peut être autorisée à plusieurs niveaux. | US-ADM-001 à 010 |
 | RM-04 | Le code étudiant est obligatoire et unique. Les codes formateur et staff sont facultatifs, et uniques lorsqu'ils sont renseignés. | — |
 | RM-05 | Un étudiant a au plus un contrat d'alternance actif. Sans contrat actif, il est à plein temps. | — |
 | RM-06 | La fin effective d'un contrat d'alternance est saisie à la main, par un membre du staff. | — |
@@ -169,8 +166,8 @@ Le même mot désigne la même chose partout : dans nos échanges, la documentat
 | RM-22 | Un projet de la bibliothèque peut être affecté plusieurs fois, y compris à la même unité. Chaque affectation a sa date d'ouverture et son échéance. | US-FORM-001, US-FORM-002 |
 | RM-23 | Un projet affecté a un et un seul formateur responsable, affecté à au moins une promotion de l'unité. | US-FORM-001 |
 | RM-24 | Les étudiants réalisent un projet affecté en groupe. Un groupe contient au moins un étudiant. Un étudiant n'appartient qu'à un seul groupe par projet affecté. | CDC, US-ETU-010 |
-| RM-25 | La composition d'un groupe n'est pas historisée. Elle est figée au plus tard à la soumission. | US-FORM-011 |
-| RM-26 | Avant la soumission, un groupe peut faire plusieurs dépôts successifs. Un dépôt n'est jamais modifié ni supprimé. Plus aucun dépôt n'est accepté après la soumission. | CDC, US-ETU-004 |
+| RM-25 | La composition d'un groupe n'est pas historisée. Elle reste libre jusqu'à la soumission, puis elle est figée. Avant la soumission, un étudiant peut quitter son groupe, même s'il y a déjà déposé une version. | US-FORM-011 |
+| RM-26 | Avant la soumission, un groupe peut faire plusieurs dépôts successifs. Seul un membre du groupe dépose, et le dépôt garde le nom de son auteur. Un dépôt n'est jamais modifié ni supprimé. Plus aucun dépôt n'est accepté après la soumission. | CDC, US-ETU-004 |
 | RM-27 | Un groupe effectue une seule soumission finale par projet affecté. Elle retient le dernier dépôt. | US-ETU-004 |
 | RM-28 | Un dépôt ou une soumission après l'échéance est accepté. Le rendu est alors « en retard ». | US-ETU-004, US-FORM-003 |
 | RM-29 | Une soumission reçoit une note sur 20 pour chaque compétence ciblée par le projet. L'évaluation est terminée quand toutes sont notées. | CDC, US-FORM-004 |
@@ -178,7 +175,7 @@ Le même mot désigne la même chose partout : dans nos échanges, la documentat
 | RM-31 | Le formateur responsable évalue. S'il est empêché, un autre formateur peut évaluer à sa place : l'évaluateur réel est enregistré. | US-FORM-004 |
 | RM-32 | Le formateur rédige un commentaire collectif sur le travail du groupe. Les nuances propres à un étudiant y sont écrites : elles sont donc lues par tout le groupe. | US-FORM-004 |
 | RM-33 | Une évaluation n'est visible des étudiants qu'après sa publication. On ne publie qu'une évaluation terminée. | US-ETU-005, US-FORM-004 |
-| RM-34 | Après publication, seul un administrateur 'PEDAGO' peut corriger une évaluation. Chaque correction est tracée dans les journaux système. | — |
+| RM-34 | Après publication, seul un administrateur peut corriger une évaluation. Chaque correction est tracée dans les journaux système. | — |
 
 ## 5.3 Suivi de l'étudiant
 
@@ -225,7 +222,7 @@ Ces sujets sont identifiés et reportés en *Roadmap* :
 
  * **Organisation (niveau 3)** : cours, salles, calendrier, présence des formateurs, notifications. Les **tickets** (US-ETU-006, US-FORM-006) et une **assiduité minimale** (US-FORM-007) font partie du socle obligatoire du CDC : ils seront modélisés en premier.
  * Les **journaux système** (US-ADM-008) sont exigés, mais hors du modèle relationnel.
- * Les droits d'administration détaillés, au-delà de ceux introduit primitivement.
+ * Des permissions détaillées action par action, au-delà du niveau d'administration.
  * L'alerte à l'échéance d'un contrat d'alternance.
  * L'historique des corrections d'évaluation, au-delà des journaux.
  * Les règles de gestion des appréciations (qui peut modifier, historique des versions).
@@ -235,4 +232,4 @@ Ces sujets sont identifiés et reportés en *Roadmap* :
 
 ---
 
-**Fin du document — Intraverse Domaine v0.2**
+**Fin du document — IntraVerse Domaine V1.0**

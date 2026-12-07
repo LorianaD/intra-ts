@@ -286,7 +286,7 @@ Une promotion est créée avant que son équipe pédagogique soit connue : c'est
 
 ## Schéma du niveau 1
 
-![Diagramme du niveau 1](MCD_niv1_0.5.2.drawio.png)
+![Diagramme du niveau 1](MCD_niv1.png)
 
 *Schéma Merise réalisé avec draw.io : entités en rectangles, identifiants soulignés, associations en ellipses avec leurs cardinalités.  
 Source : `MCD_diagramme_niv1-0.5.2.drawio`.*
@@ -521,7 +521,7 @@ Une appréciation porte sur le parcours de l'étudiant, pas sur un rendu : elle 
 Chaîne de l'étudiant à son évaluation et à son suivi :
 ---
 
-![Workflow Evaluation](Workflow_evaluation_mcd_0.5.2.png)
+![Workflow Evaluation](Workflow_evaluation_mcd.png)
 
 <br>
 
@@ -544,7 +544,7 @@ Chaîne de l'étudiant à son évaluation et à son suivi :
 
 ## Schéma du niveau 2
 
-![Diagramme du niveau 2](MCD_niv2_0.5.2.drawio.png)
+![Diagramme du niveau 2](MCD_niv2.png)
 
 *Schéma Merise réalisé avec draw.io. Source : `MCD_diagramme_niv2-v0.x.drawio`.*
 
