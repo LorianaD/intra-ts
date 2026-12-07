@@ -1,0 +1,34 @@
+# MLD — Modèle Logique de Données
+
+Le MLD traduit le modèle conceptuel en un modèle relationnel.
+Il définit les tables, les clés primaires et les clés étrangères.
+
+## Version initiale — V1
+
+![MLD global V1](./IntraVerse-MLD.png)
+
+## Version 2 — Modules fonctionnels
+
+### Module 01 — Users & Roles
+
+![MLD Users & Roles](./Modules/01-Users-Roles-MLD.png)
+
+### Module 02 — School Organization
+
+![MLD School Organization](./Modules/02-School-Organization-MLD.png)
+
+### Module 03 — Certifications & Skills
+
+![MLD Certifications & Skills](./Modules/03-Certifications-Skills-MLD.png)
+
+### Module 04 — Projects & Groups
+
+![MLD Projects & Groups](./Modules/04-Projects-Groups-MLD.png)
+
+### Module 05 — Submissions & Evaluations
+
+![MLD Submissions & Evaluations](./Modules/05-Submissions-Evaluations-MLD.png)
+
+## Progression
+
+[Consulter l'état d'avancement](../README.md)

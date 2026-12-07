@@ -1,0 +1,32 @@
+# MPD — Modèle Physique de Données
+
+Le MPD définit la structure physique de la base PostgreSQL.
+
+Il précise notamment les types de données, les contraintes,
+les valeurs par défaut et la nullabilité des colonnes.
+
+## Version 2 — Modules fonctionnels
+
+### Module 01 — Users & Roles
+
+![MPD Users & Roles](./Modules/01-Users-Roles-MPD.png)
+
+### Module 02 — School Organization
+
+![MPD School Organization](./Modules/02-School-Organization-MPD.png)
+
+### Module 03 — Certifications & Skills
+
+![MPD Certifications & Skills](./Modules/03-Certifications-Skills-MPD.png)
+
+### Module 04 — Projects & Groups
+
+![MPD Projects & Groups](./Modules/04-Projects-Groups-MPD.png)
+
+### Module 05 — Submissions & Evaluations
+
+![MPD Submissions & Evaluations](./Modules/05-Submissions-Evaluations-MPD.png)
+
+## Progression
+
+[Consulter l'état d'avancement](../README.md)

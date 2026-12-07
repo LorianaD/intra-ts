@@ -1,0 +1,339 @@
+-- ============================================
+-- INTRAVERSE - DATABASE SCHEMA
+-- ============================================
+
+-- Author: Loriana Diano
+-- Database: PostgreSQL
+-- Version: 2.0
+
+-- ============================================
+-- MODULE 01 - USERS & ROLES
+-- ============================================
+
+-- Table: users
+CREATE TABLE users (
+    id INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    code VARCHAR(50) NOT NULL UNIQUE,
+    lastname VARCHAR(100) NOT NULL,
+    firstname VARCHAR(100) NOT NULL,
+    birth_date DATE NOT NULL,
+    birth_place VARCHAR(255) NOT NULL,
+    email VARCHAR(255) NOT NULL UNIQUE,
+    password_hash VARCHAR(300) NOT NULL,
+    created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+    updated_at TIMESTAMPTZ
+);
+
+-- Table: roles
+CREATE TABLE roles (
+    id INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    name VARCHAR(50) NOT NULL,
+    admin_type VARCHAR(50),
+
+    UNIQUE NULLS NOT DISTINCT (name, admin_type)
+);
+
+-- Table: user_roles
+CREATE TABLE user_roles (
+    id INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    user_id INTEGER NOT NULL,
+    role_id INTEGER NOT NULL,
+
+    FOREIGN KEY (user_id) REFERENCES users(id),
+    FOREIGN KEY (role_id) REFERENCES roles(id),
+
+    UNIQUE (user_id, role_id)
+);
+
+-- ============================================
+-- MODULE 02 - SCHOOL ORGANIZATION
+-- ============================================
+
+-- Table: campuses
+CREATE TABLE campuses (
+    id INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    name VARCHAR(100) NOT NULL,
+    city VARCHAR(100) NOT NULL,
+    address VARCHAR(255) NOT NULL,
+    postal_code VARCHAR(10) NOT NULL
+);
+
+-- Table: school_programs
+CREATE TABLE school_programs (
+    id INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    name VARCHAR(100) NOT NULL UNIQUE,
+    description TEXT
+);
+
+-- Table: promotions
+CREATE TABLE promotions (
+    id INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    name VARCHAR(150) NOT NULL,
+    speciality VARCHAR(100),
+    year SMALLINT,
+    start_date DATE NOT NULL,
+    end_date DATE NOT NULL,
+    campus_id INTEGER NOT NULL,
+    program_id INTEGER NOT NULL,
+
+    FOREIGN KEY (campus_id) REFERENCES campuses(id),
+    FOREIGN KEY (program_id) REFERENCES school_programs(id),
+
+    CHECK (end_date >= start_date)
+);
+
+-- Table: enrollments
+CREATE TABLE enrollments (
+    id INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    start_date DATE NOT NULL,
+    end_date DATE,
+    status VARCHAR(50) NOT NULL,
+    user_id INTEGER NOT NULL,
+    promotion_id INTEGER NOT NULL,
+
+    FOREIGN KEY (user_id) REFERENCES users(id),
+    FOREIGN KEY (promotion_id) REFERENCES promotions(id),
+
+    CHECK (end_date >= start_date),
+
+    UNIQUE (user_id, promotion_id, start_date)
+);
+
+-- Table: teacher_promotions
+CREATE TABLE teacher_promotions (
+    id INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    user_id INTEGER NOT NULL,
+    promotion_id INTEGER NOT NULL,
+
+    FOREIGN KEY (user_id) REFERENCES users(id),
+    FOREIGN KEY (promotion_id) REFERENCES promotions(id),
+
+    UNIQUE (user_id, promotion_id)
+);
+
+-- Table: apprenticeship_contracts
+CREATE TABLE apprenticeship_contracts (
+    id INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    contract_number VARCHAR(100) NOT NULL UNIQUE,
+    start_date DATE NOT NULL,
+    end_date DATE NOT NULL,
+    terminated_at DATE,
+    user_id INTEGER NOT NULL,
+
+    FOREIGN KEY (user_id) REFERENCES users(id),
+
+    CHECK (end_date >= start_date),
+    CHECK (
+        terminated_at >= start_date
+        AND terminated_at <= end_date
+    )
+);
+
+-- ============================================
+-- MODULE 03 - CERTIFICATIONS & SKILLS
+-- ============================================
+
+-- Table: certifications
+CREATE TABLE certifications (
+    id INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    code VARCHAR(50) NOT NULL UNIQUE,
+    name VARCHAR(255) NOT NULL,
+    description TEXT,
+    type VARCHAR(50) NOT NULL,
+    level VARCHAR(20),
+    start_date DATE,
+    end_date DATE,
+
+    CHECK (end_date >= start_date)
+);
+
+-- Table: skills
+CREATE TABLE skills (
+    id INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    code VARCHAR(50) NOT NULL UNIQUE,
+    name VARCHAR(255) NOT NULL,
+    description TEXT,
+    type VARCHAR(50) NOT NULL,
+    parent_id INTEGER,
+
+    FOREIGN KEY (parent_id) REFERENCES skills(id),
+
+    CHECK (parent_id != id)
+);
+
+-- Table: program_certifications
+CREATE TABLE program_certifications (
+    id INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    program_id INTEGER NOT NULL,
+    certification_id INTEGER NOT NULL,
+
+    FOREIGN KEY (program_id) REFERENCES school_programs(id),
+    FOREIGN KEY (certification_id) REFERENCES certifications(id),
+
+    UNIQUE (program_id, certification_id)
+);
+
+-- Table: program_skills
+CREATE TABLE program_skills (
+    id INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    program_id INTEGER NOT NULL,
+    skill_id INTEGER NOT NULL,
+
+    FOREIGN KEY (program_id) REFERENCES school_programs(id),
+    FOREIGN KEY (skill_id) REFERENCES skills(id),
+
+    UNIQUE (program_id, skill_id)
+);
+
+-- Table: certification_skills
+CREATE TABLE certification_skills (
+    id INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    certification_id INTEGER NOT NULL,
+    skill_id INTEGER NOT NULL,
+
+    FOREIGN KEY (certification_id) REFERENCES certifications(id),
+    FOREIGN KEY (skill_id) REFERENCES skills(id),
+
+    UNIQUE (certification_id, skill_id)
+);
+
+-- ============================================
+-- MODULE 04 - PROJECTS & GROUPS
+-- ============================================
+
+-- Table: projects
+CREATE TABLE projects (
+    id INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    title VARCHAR(255) NOT NULL,
+    description TEXT NOT NULL,
+    status VARCHAR(50) NOT NULL,
+    min_members INTEGER NOT NULL,
+    max_members INTEGER NOT NULL,
+    created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+    updated_at TIMESTAMPTZ,
+
+    CHECK (min_members >= 1),
+    CHECK (max_members >= min_members)
+);
+
+-- Table: projects_assignments
+CREATE TABLE projects_assignments (
+    id INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    publication_date TIMESTAMPTZ,
+    start_date TIMESTAMPTZ NOT NULL,
+    deadline TIMESTAMPTZ NOT NULL,
+    status VARCHAR(50) NOT NULL,
+    audience VARCHAR(50) NOT NULL,
+    project_id INTEGER NOT NULL,
+    teacher_id INTEGER NOT NULL,
+
+    FOREIGN KEY (project_id) REFERENCES projects(id),
+    FOREIGN KEY (teacher_id) REFERENCES users(id),
+
+    CHECK (deadline >= start_date)
+);
+
+-- Table: projects_groups
+CREATE TABLE projects_groups (
+    id INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    name VARCHAR(150) NOT NULL,
+    status VARCHAR(50) NOT NULL,
+    validated_at TIMESTAMPTZ,
+    created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+    assignment_id INTEGER NOT NULL,
+    creator_id INTEGER NOT NULL,
+
+    FOREIGN KEY (assignment_id) REFERENCES projects_assignments(id),
+    FOREIGN KEY (creator_id) REFERENCES users(id)
+);
+
+-- Table: project_skills
+CREATE TABLE project_skills (
+    id INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    project_id INTEGER NOT NULL,
+    skill_id INTEGER NOT NULL,
+
+    FOREIGN KEY (project_id) REFERENCES projects(id),
+    FOREIGN KEY (skill_id) REFERENCES skills(id),
+
+    UNIQUE (project_id, skill_id)
+);
+
+-- Table: assignment_promotions
+CREATE TABLE assignment_promotions (
+    id INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    assignment_id INTEGER NOT NULL,
+    promotion_id INTEGER NOT NULL,
+
+    FOREIGN KEY (assignment_id) REFERENCES projects_assignments(id),
+    FOREIGN KEY (promotion_id) REFERENCES promotions(id),
+
+    UNIQUE (assignment_id, promotion_id)
+);
+
+-- Table: groups_users
+CREATE TABLE groups_users (
+    id INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    group_id INTEGER NOT NULL,
+    student_id INTEGER NOT NULL,
+
+    FOREIGN KEY (group_id) REFERENCES projects_groups(id),
+    FOREIGN KEY (student_id) REFERENCES users(id),
+
+    UNIQUE (group_id, student_id)
+);
+
+-- ============================================
+-- MODULE 05 - SUBMISSIONS & EVALUATIONS
+-- ============================================
+
+-- Table: submissions
+CREATE TABLE submissions (
+    id INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    submitted_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+    repository_url VARCHAR(500) NOT NULL,
+    comment TEXT,
+    group_id INTEGER NOT NULL,
+    student_id INTEGER NOT NULL,
+
+    FOREIGN KEY (group_id) REFERENCES projects_groups(id),
+    FOREIGN KEY (student_id) REFERENCES users(id)
+);
+
+-- Table: evaluations
+CREATE TABLE evaluations (
+    id INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    grade NUMERIC(4,2),
+    comment TEXT,
+    type VARCHAR(50) NOT NULL,
+    status VARCHAR(50) NOT NULL,
+    evaluated_at TIMESTAMPTZ,
+    published_at TIMESTAMPTZ,
+    group_id INTEGER NOT NULL,
+    submission_id INTEGER,
+    teacher_id INTEGER NOT NULL,
+    student_id INTEGER NOT NULL,
+
+    FOREIGN KEY (group_id) REFERENCES projects_groups(id),
+    FOREIGN KEY (submission_id) REFERENCES submissions(id),
+    FOREIGN KEY (teacher_id) REFERENCES users(id),
+    FOREIGN KEY (student_id) REFERENCES users(id),
+
+    CHECK (grade BETWEEN 0 AND 20),
+    CHECK (published_at >= evaluated_at)
+);
+
+-- Table: evaluation_skills
+CREATE TABLE evaluation_skills (
+    id INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    validation_level INTEGER NOT NULL,
+    comment TEXT,
+    evaluation_id INTEGER NOT NULL,
+    skill_id INTEGER NOT NULL,
+
+    FOREIGN KEY (evaluation_id) REFERENCES evaluations(id),
+    FOREIGN KEY (skill_id) REFERENCES skills(id),
+
+    CHECK (validation_level BETWEEN 1 AND 3),
+    UNIQUE (evaluation_id, skill_id)
+);
