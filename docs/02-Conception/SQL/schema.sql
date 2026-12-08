@@ -359,3 +359,53 @@ CREATE TABLE project_reports (
 
     CHECK (updated_at >= created_at)
 );
+
+-- ============================================
+-- MODULE 07 - ATTENDANCE & ABSENCES
+-- ============================================
+
+-- Table: attendances
+CREATE TABLE attendances (
+    id INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    status VARCHAR(50) NOT NULL,
+    checked_at TIMESTAMPTZ,
+    session_id INTEGER NOT NULL,
+    student_id INTEGER NOT NULL,
+    teacher_id INTEGER,
+
+    FOREIGN KEY (student_id) REFERENCES users(id),
+    FOREIGN KEY (teacher_id) REFERENCES users(id),
+
+    UNIQUE (session_id, student_id)
+);
+
+-- Table: absences
+CREATE TABLE absences (
+    id INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    start_date TIMESTAMPTZ NOT NULL,
+    end_date TIMESTAMPTZ NOT NULL,
+    reason VARCHAR(255) NOT NULL,
+    status VARCHAR(50) NOT NULL,
+    comment TEXT,
+    declared_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+    validated_at TIMESTAMPTZ,
+    student_id INTEGER NOT NULL,
+    validated_by INTEGER,
+
+    FOREIGN KEY (student_id) REFERENCES users(id),
+    FOREIGN KEY (validated_by) REFERENCES users(id),
+
+    CHECK (end_date >= start_date),
+    CHECK (validated_at >= declared_at)
+);
+
+-- Table: supporting_documents
+CREATE TABLE supporting_documents (
+    id INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    file_name VARCHAR(255) NOT NULL,
+    file_url VARCHAR(500) NOT NULL,
+    uploaded_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+    absence_id INTEGER NOT NULL,
+
+    FOREIGN KEY (absence_id) REFERENCES absences(id)
+);

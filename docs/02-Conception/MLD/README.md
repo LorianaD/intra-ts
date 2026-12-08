@@ -32,6 +32,10 @@ Il définit les tables, les clés primaires et les clés étrangères.
 ### Module 06 — Project Reports
 ![MLD Project Reports](./Modules/06-Project-Reports-MLD.png)
 
+### Module 07 — Attendance & Absences
+
+![MLD Attendance & Absences](./Modules/07-Attendance-Absences-MLD.png)
+
 ## Progression
 
 [Consulter l'état d'avancement](../README.md)

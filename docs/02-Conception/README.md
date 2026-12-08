@@ -34,8 +34,8 @@ Dernière mise à jour : 08/12/2026
 | 04 - Projects & Groups | ✅ | ✅ | ✅ | ✅ |
 | 05 - Submissions & Evaluations | ✅ | ✅ | ✅ | ✅ |
 | 06 - Project Reports | ✅ | ✅ | ✅ | ✅ |
-| 07 - Attendance & Absences | 🟠 | ⬜ | ⬜ | ⬜ |
-| 08 - Logs | ⬜ | ⬜ | ⬜ | ⬜ |
+| 07 - Attendance & Absences | ✅ | ✅ | ✅ | ✅ |
+| 08 - Logs | 🟠 | ⬜ | ⬜ | ⬜ |
 | 09 - Support & Tickets | ⬜ | ⬜ | ⬜ | ⬜ |
 | 10 - Calendars & Sessions | ⬜ | ⬜ | ⬜ | ⬜ |
 
@@ -47,9 +47,9 @@ Dernière mise à jour : 08/12/2026
 
 ## Progression
 
-- Modules réalisés : 6 / 10
-- Tables modélisées : 24
-- Progression des modules : 60 %
+- Modules réalisés : 7 / 10
+- Tables modélisées : 27
+- Progression des modules : 70 %
 
 ## Validation technique
 

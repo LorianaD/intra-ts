@@ -32,6 +32,10 @@ et leurs cardinalités, indépendamment de la base de données utilisée.
 ### Module 06 — Project Reports
 ![MCD Project Reports](./Modules/06-Project-Reports-MCD.png)
 
+### Module 07 — Attendance & Absences
+
+![MCD Attendance & Absences](./Modules/07-Attendance-Absences-MCD.png)
+
 ## Progression
 
 [Consulter l'état d'avancement](../README.md)

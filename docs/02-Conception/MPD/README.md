@@ -30,6 +30,10 @@ les valeurs par défaut et la nullabilité des colonnes.
 ### Module 06 — Project Reports
 ![MPD Project Reports](./Modules/06-Project-Reports-MPD.png)
 
+### Module 07 — Attendance & Absences
+
+![MPD Attendance & Absences](./Modules/07-Attendance-Absences-MPD.png)
+
 ## Progression
 
 [Consulter l'état d'avancement](../README.md)
