@@ -36,6 +36,10 @@ Il définit les tables, les clés primaires et les clés étrangères.
 
 ![MLD Attendance & Absences](./Modules/07-Attendance-Absences-MLD.png)
 
+### Module 08 — Logs
+
+![MLD Logs](./Modules/08-Logs-MLD.png)
+
 ## Progression
 
 [Consulter l'état d'avancement](../README.md)

@@ -33,9 +33,11 @@ dans l'ordre de dépendance des tables.
 
 Le script est en cours de rédaction.
 
-Les modules 01 à 07 ont été modélisés et traduits en SQL.
-Les tests et l'intégration dans l'environnement Docker
-seront réalisés ultérieurement.
+Les modules 01 à 08 ont été modélisés et traduits en SQL.
+
+La clé étrangère reliant attendances à sessions sera ajoutée lors de la réalisation du module 10.
+
+Les journaux techniques du serveur feront l'objet d'une modélisation documentaire séparée.
 
 ## Progression
 

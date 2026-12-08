@@ -409,3 +409,37 @@ CREATE TABLE supporting_documents (
 
     FOREIGN KEY (absence_id) REFERENCES absences(id)
 );
+
+-- ============================================
+-- MODULE 08 - LOGS
+-- ============================================
+
+-- Table: logs
+CREATE TABLE logs (
+    id INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    started_at TIMESTAMPTZ NOT NULL,
+    ended_at TIMESTAMPTZ,
+    mac_address VARCHAR(17),
+    source VARCHAR(50) NOT NULL,
+    student_id INTEGER NOT NULL,
+
+    FOREIGN KEY (student_id) REFERENCES users(id),
+
+    CHECK (ended_at >= started_at)
+);
+
+-- Table: logs_adjustments
+CREATE TABLE logs_adjustments (
+    id INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    date DATE NOT NULL,
+    duration INTEGER NOT NULL,
+    reason TEXT NOT NULL,
+    created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+    student_id INTEGER NOT NULL,
+    authorized_by INTEGER NOT NULL,
+
+    FOREIGN KEY (student_id) REFERENCES users(id),
+    FOREIGN KEY (authorized_by) REFERENCES users(id),
+
+    CHECK (duration <> 0)
+);

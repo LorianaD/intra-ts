@@ -36,6 +36,10 @@ et leurs cardinalités, indépendamment de la base de données utilisée.
 
 ![MCD Attendance & Absences](./Modules/07-Attendance-Absences-MCD.png)
 
+### Module 08 — Logs
+
+![MCD Logs](./Modules/08-Logs-MCD.png)
+
 ## Progression
 
 [Consulter l'état d'avancement](../README.md)

@@ -34,6 +34,10 @@ les valeurs par défaut et la nullabilité des colonnes.
 
 ![MPD Attendance & Absences](./Modules/07-Attendance-Absences-MPD.png)
 
+### Module 08 — Logs
+
+![MPD Logs](./Modules/08-Logs-MPD.png)
+
 ## Progression
 
 [Consulter l'état d'avancement](../README.md)
