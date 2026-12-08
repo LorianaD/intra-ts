@@ -443,3 +443,43 @@ CREATE TABLE logs_adjustments (
 
     CHECK (duration <> 0)
 );
+
+-- ============================================
+-- MODULE 09 - SUPPORT & TICKETS
+-- ============================================
+
+-- Table: tickets
+CREATE TABLE tickets (
+    id INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    subject VARCHAR(255) NOT NULL,
+    description TEXT NOT NULL,
+    category VARCHAR(50) NOT NULL,
+    priority VARCHAR(50) NOT NULL,
+    status VARCHAR(50) NOT NULL,
+    created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+    updated_at TIMESTAMPTZ,
+    closed_at TIMESTAMPTZ,
+    creator_id INTEGER NOT NULL,
+    assigned_to INTEGER,
+
+    FOREIGN KEY (creator_id) REFERENCES users(id),
+    FOREIGN KEY (assigned_to) REFERENCES users(id),
+
+    CHECK (updated_at >= created_at),
+    CHECK (closed_at >= created_at)
+);
+
+-- Table: tickets_messages
+CREATE TABLE tickets_messages (
+    id INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    message TEXT NOT NULL,
+    created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+    updated_at TIMESTAMPTZ,
+    ticket_id INTEGER NOT NULL,
+    author_id INTEGER NOT NULL,
+
+    FOREIGN KEY (ticket_id) REFERENCES tickets(id),
+    FOREIGN KEY (author_id) REFERENCES users(id),
+
+    CHECK (updated_at >= created_at)
+);

@@ -40,6 +40,10 @@ et leurs cardinalités, indépendamment de la base de données utilisée.
 
 ![MCD Logs](./Modules/08-Logs-MCD.png)
 
+### Module 09 — Support & Tickets
+
+![MCD Support & Tickets](./Modules/09-Support-Tickets-MCD.png)
+
 ## Progression
 
 [Consulter l'état d'avancement](../README.md)

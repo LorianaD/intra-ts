@@ -40,6 +40,10 @@ Il définit les tables, les clés primaires et les clés étrangères.
 
 ![MLD Logs](./Modules/08-Logs-MLD.png)
 
+### Module 09 — Support & Tickets
+
+![MLD Support & Tickets](./Modules/09-Support-Tickets-MLD.png)
+
 ## Progression
 
 [Consulter l'état d'avancement](../README.md)

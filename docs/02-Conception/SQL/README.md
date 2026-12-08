@@ -33,7 +33,7 @@ dans l'ordre de dépendance des tables.
 
 Le script est en cours de rédaction.
 
-Les modules 01 à 08 ont été modélisés et traduits en SQL.
+Les modules 01 à 09 ont été modélisés et traduits en SQL.
 
 La clé étrangère reliant attendances à sessions sera ajoutée lors de la réalisation du module 10.
 

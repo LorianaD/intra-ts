@@ -38,6 +38,10 @@ les valeurs par défaut et la nullabilité des colonnes.
 
 ![MPD Logs](./Modules/08-Logs-MPD.png)
 
+### Module 09 — Support & Tickets
+
+![MPD Support & Tickets](./Modules/09-Support-Tickets-MPD.png)
+
 ## Progression
 
 [Consulter l'état d'avancement](../README.md)
