@@ -22,6 +22,9 @@ CREATE TABLE users (
     password_hash VARCHAR(300) NOT NULL,
     created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
     updated_at TIMESTAMPTZ
+
+    CONSTRAINT users_email_lower   CHECK (email = lower(email)),
+    CONSTRAINT users_email_format  CHECK (email ~ '^[^@\s]+@[^@\s]+\.[^@\s]+$')
 );
 
 -- Table: roles
@@ -336,4 +339,23 @@ CREATE TABLE evaluation_skills (
 
     CHECK (validation_level BETWEEN 1 AND 3),
     UNIQUE (evaluation_id, skill_id)
+);
+
+-- ============================================
+-- MODULE 06 - PROJECT REPORTS
+-- ============================================
+
+-- Table: project_reports
+CREATE TABLE project_reports (
+    id INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    comment TEXT NOT NULL,
+    created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+    updated_at TIMESTAMPTZ,
+    group_id INTEGER NOT NULL,
+    teacher_id INTEGER NOT NULL,
+
+    FOREIGN KEY (group_id) REFERENCES projects_groups(id),
+    FOREIGN KEY (teacher_id) REFERENCES users(id),
+
+    CHECK (updated_at >= created_at)
 );

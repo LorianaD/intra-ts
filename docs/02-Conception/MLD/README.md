@@ -29,6 +29,9 @@ Il définit les tables, les clés primaires et les clés étrangères.
 
 ![MLD Submissions & Evaluations](./Modules/05-Submissions-Evaluations-MLD.png)
 
+### Module 06 — Project Reports
+![MLD Project Reports](./Modules/06-Project-Reports-MLD.png)
+
 ## Progression
 
 [Consulter l'état d'avancement](../README.md)

@@ -24,7 +24,7 @@ Chaque module comprend quatre étapes :
 
 ## État d'avancement
 
-Dernière mise à jour : 07/12/2026
+Dernière mise à jour : 08/12/2026
 
 | Module | MCD | MLD | MPD | SQL |
 |---|:---:|:---:|:---:|:---:|
@@ -33,8 +33,8 @@ Dernière mise à jour : 07/12/2026
 | 03 - Certifications & Skills | ✅ | ✅ | ✅ | ✅ |
 | 04 - Projects & Groups | ✅ | ✅ | ✅ | ✅ |
 | 05 - Submissions & Evaluations | ✅ | ✅ | ✅ | ✅ |
-| 06 - Project Reports | 🟠 | ⬜ | ⬜ | ⬜ |
-| 07 - Attendance & Absences | ⬜ | ⬜ | ⬜ | ⬜ |
+| 06 - Project Reports | ✅ | ✅ | ✅ | ✅ |
+| 07 - Attendance & Absences | 🟠 | ⬜ | ⬜ | ⬜ |
 | 08 - Logs | ⬜ | ⬜ | ⬜ | ⬜ |
 | 09 - Support & Tickets | ⬜ | ⬜ | ⬜ | ⬜ |
 | 10 - Calendars & Sessions | ⬜ | ⬜ | ⬜ | ⬜ |
@@ -47,9 +47,9 @@ Dernière mise à jour : 07/12/2026
 
 ## Progression
 
-- Modules réalisés : 5 / 10
-- Tables modélisées : 23
-- Progression des modules : 50 %
+- Modules réalisés : 6 / 10
+- Tables modélisées : 24
+- Progression des modules : 60 %
 
 ## Validation technique
 

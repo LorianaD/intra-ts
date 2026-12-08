@@ -29,6 +29,9 @@ et leurs cardinalités, indépendamment de la base de données utilisée.
 
 ![MCD Submissions & Evaluations](./Modules/05-Submissions-Evaluations-MCD.png)
 
+### Module 06 — Project Reports
+![MCD Project Reports](./Modules/06-Project-Reports-MCD.png)
+
 ## Progression
 
 [Consulter l'état d'avancement](../README.md)

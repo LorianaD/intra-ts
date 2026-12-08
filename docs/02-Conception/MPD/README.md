@@ -27,6 +27,9 @@ les valeurs par défaut et la nullabilité des colonnes.
 
 ![MPD Submissions & Evaluations](./Modules/05-Submissions-Evaluations-MPD.png)
 
+### Module 06 — Project Reports
+![MPD Project Reports](./Modules/06-Project-Reports-MPD.png)
+
 ## Progression
 
 [Consulter l'état d'avancement](../README.md)

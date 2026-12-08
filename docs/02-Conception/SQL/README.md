@@ -33,7 +33,7 @@ dans l'ordre de dépendance des tables.
 
 Le script est en cours de rédaction.
 
-Les modules 01 à 05 ont été modélisés et traduits en SQL.
+Les modules 01 à 06 ont été modélisés et traduits en SQL.
 Les tests et l'intégration dans l'environnement Docker
 seront réalisés ultérieurement.
 
