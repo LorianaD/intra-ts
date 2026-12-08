@@ -21,7 +21,7 @@ CREATE TABLE users (
     email VARCHAR(255) NOT NULL UNIQUE,
     password_hash VARCHAR(300) NOT NULL,
     created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
-    updated_at TIMESTAMPTZ
+    updated_at TIMESTAMPTZ,
 
     CONSTRAINT users_email_lower   CHECK (email = lower(email)),
     CONSTRAINT users_email_format  CHECK (email ~ '^[^@\s]+@[^@\s]+\.[^@\s]+$')
@@ -68,8 +68,8 @@ CREATE TABLE school_programs (
     description TEXT
 );
 
--- Table: promotions
-CREATE TABLE promotions (
+-- Table: classes
+CREATE TABLE classes (
     id INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
     name VARCHAR(150) NOT NULL,
     speciality VARCHAR(100),
@@ -92,26 +92,26 @@ CREATE TABLE enrollments (
     end_date DATE,
     status VARCHAR(50) NOT NULL,
     user_id INTEGER NOT NULL,
-    promotion_id INTEGER NOT NULL,
+    class_id INTEGER NOT NULL,
 
     FOREIGN KEY (user_id) REFERENCES users(id),
-    FOREIGN KEY (promotion_id) REFERENCES promotions(id),
+    FOREIGN KEY (class_id) REFERENCES classes(id),
 
     CHECK (end_date >= start_date),
 
-    UNIQUE (user_id, promotion_id, start_date)
+    UNIQUE (user_id, class_id, start_date)
 );
 
--- Table: teacher_promotions
-CREATE TABLE teacher_promotions (
+-- Table: teacher_classes
+CREATE TABLE teacher_classes (
     id INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
     user_id INTEGER NOT NULL,
-    promotion_id INTEGER NOT NULL,
+    class_id INTEGER NOT NULL,
 
     FOREIGN KEY (user_id) REFERENCES users(id),
-    FOREIGN KEY (promotion_id) REFERENCES promotions(id),
+    FOREIGN KEY (class_id) REFERENCES classes(id),
 
-    UNIQUE (user_id, promotion_id)
+    UNIQUE (user_id, class_id)
 );
 
 -- Table: apprenticeship_contracts
@@ -262,16 +262,16 @@ CREATE TABLE project_skills (
     UNIQUE (project_id, skill_id)
 );
 
--- Table: assignment_promotions
-CREATE TABLE assignment_promotions (
+-- Table: assignment_classes
+CREATE TABLE assignment_classes (
     id INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
     assignment_id INTEGER NOT NULL,
-    promotion_id INTEGER NOT NULL,
+    class_id INTEGER NOT NULL,
 
     FOREIGN KEY (assignment_id) REFERENCES projects_assignments(id),
-    FOREIGN KEY (promotion_id) REFERENCES promotions(id),
+    FOREIGN KEY (class_id) REFERENCES classes(id),
 
-    UNIQUE (assignment_id, promotion_id)
+    UNIQUE (assignment_id, class_id)
 );
 
 -- Table: groups_users
@@ -483,3 +483,95 @@ CREATE TABLE tickets_messages (
 
     CHECK (updated_at >= created_at)
 );
+
+-- ============================================
+-- MODULE 10 - CALENDARS & SESSIONS
+-- ============================================
+
+-- Table: calendars
+CREATE TABLE calendars (
+    id INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    name VARCHAR(150) NOT NULL,
+    description TEXT,
+    color VARCHAR(7)
+);
+
+-- Table: classrooms
+CREATE TABLE classrooms (
+    id INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    name VARCHAR(150) NOT NULL,
+    building VARCHAR(150),
+    capacity INTEGER NOT NULL,
+    campus_id INTEGER NOT NULL,
+
+    FOREIGN KEY (campus_id) REFERENCES campuses(id),
+
+    CHECK (capacity > 0)
+);
+
+-- Table: sessions
+CREATE TABLE sessions (
+    id INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    title VARCHAR(255) NOT NULL,
+    description TEXT,
+    type VARCHAR(50) NOT NULL,
+    status VARCHAR(50) NOT NULL,
+    mode VARCHAR(50) NOT NULL,
+    start_date DATE NOT NULL,
+    start_time TIME NOT NULL,
+    end_date DATE NOT NULL,
+    end_time TIME NOT NULL,
+    meeting_url VARCHAR(500),
+    created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+    updated_at TIMESTAMPTZ,
+    classroom_id INTEGER,
+
+    FOREIGN KEY (classroom_id) REFERENCES classrooms(id),
+
+    CHECK ((end_date + end_time) > (start_date + start_time)),
+    CHECK (updated_at >= created_at)
+);
+
+-- Table: calendars_classes
+CREATE TABLE calendars_classes (
+    id INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    calendar_id INTEGER NOT NULL,
+    class_id INTEGER NOT NULL,
+
+    FOREIGN KEY (calendar_id) REFERENCES calendars(id),
+    FOREIGN KEY (class_id) REFERENCES classes(id),
+
+    UNIQUE (calendar_id, class_id)
+);
+
+-- Table: calendars_sessions
+CREATE TABLE calendars_sessions (
+    id INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    calendar_id INTEGER NOT NULL,
+    session_id INTEGER NOT NULL,
+
+    FOREIGN KEY (calendar_id) REFERENCES calendars(id),
+    FOREIGN KEY (session_id) REFERENCES sessions(id),
+
+    UNIQUE (calendar_id, session_id)
+);
+
+-- Table: sessions_teachers
+CREATE TABLE sessions_teachers (
+    id INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    session_id INTEGER NOT NULL,
+    teacher_id INTEGER NOT NULL,
+
+    FOREIGN KEY (session_id) REFERENCES sessions(id),
+    FOREIGN KEY (teacher_id) REFERENCES users(id),
+
+    UNIQUE (session_id, teacher_id)
+);
+
+-- ============================================
+-- CROSS-MODULE FOREIGN KEYS
+-- ============================================
+
+-- Module 07 -> Module 10
+ALTER TABLE attendances
+ADD FOREIGN KEY (session_id) REFERENCES sessions(id);

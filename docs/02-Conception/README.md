@@ -37,7 +37,7 @@ Dernière mise à jour : 08/12/2026
 | 07 - Attendance & Absences | ✅ | ✅ | ✅ | ✅ |
 | 08 - Logs | ✅ | ✅ | ✅ | ✅ |
 | 09 - Support & Tickets | ✅ | ✅ | ✅ | ✅ |
-| 10 - Calendars & Sessions | 🟠 | ⬜ | ⬜ | ⬜ |
+| 10 - Calendars & Sessions | ✅ | ✅ | ✅ | ✅ |
 
 ### Légende
 
@@ -47,17 +47,15 @@ Dernière mise à jour : 08/12/2026
 
 ## Progression
 
-- Modules réalisés : 9 / 10
-- Tables modélisées : 31
-- Progression des modules : 90 %
+- Modules réalisés : 10 / 10
+- Tables modélisées : 37
+- Progression des modules : 100 %
 
 ## Validation technique
 
-Les scripts SQL sont en cours de rédaction et n'ont pas encore
-été testés dans PostgreSQL.
+Les scripts SQL sont en cours de rédaction et n'ont pas encore été testés dans PostgreSQL.
 
-Les schémas globaux de la version 2 seront réalisés après
-la finalisation des différents modules.
+Les schémas globaux de la version 2 seront réalisés après la finalisation des différents modules.
 
 ## Principes de conception
 

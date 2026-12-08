@@ -31,13 +31,15 @@ dans l'ordre de dépendance des tables.
 
 ## État actuel
 
-Le script est en cours de rédaction.
+Les modules 01 à 10 ont été modélisés et traduits en SQL.
 
-Les modules 01 à 09 ont été modélisés et traduits en SQL.
+Toutes les clés étrangères prévues ont été déclarées.
 
-La clé étrangère reliant attendances à sessions sera ajoutée lors de la réalisation du module 10.
+Une phase de consolidation des règles métier et
+de validation technique reste à réaliser.
 
-Les journaux techniques du serveur feront l'objet d'une modélisation documentaire séparée.
+Les journaux techniques du serveur feront l'objet
+d'une modélisation séparée.
 
 ## Progression
 

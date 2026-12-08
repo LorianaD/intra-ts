@@ -42,6 +42,10 @@ les valeurs par défaut et la nullabilité des colonnes.
 
 ![MPD Support & Tickets](./Modules/09-Support-Tickets-MPD.png)
 
+### Module 10 — Calendars & Sessions
+
+![MPD Calendars & Sessions](./Modules/10-Calendars-Sessions-MPD.png)
+
 ## Progression
 
 [Consulter l'état d'avancement](../README.md)

@@ -44,6 +44,10 @@ Il définit les tables, les clés primaires et les clés étrangères.
 
 ![MLD Support & Tickets](./Modules/09-Support-Tickets-MLD.png)
 
+### Module 10 — Calendars & Sessions
+
+![MLD Calendars & Sessions](./Modules/10-Calendars-Sessions-MLD.png)
+
 ## Progression
 
 [Consulter l'état d'avancement](../README.md)

@@ -44,6 +44,10 @@ et leurs cardinalités, indépendamment de la base de données utilisée.
 
 ![MCD Support & Tickets](./Modules/09-Support-Tickets-MCD.png)
 
+### Module 10 — Calendars & Sessions
+
+![MCD Calendars & Sessions](./Modules/10-Calendars-Sessions-MCD.png)
+
 ## Progression
 
 [Consulter l'état d'avancement](../README.md)
