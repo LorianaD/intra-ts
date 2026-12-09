@@ -462,6 +462,12 @@ La phase de conception comprend :
 
 **Maquette Figma :** [Consulter le travail de maquettage](https://www.figma.com/design/IalIh1p4q5itmWyLPRXVHY/Maquette?node-id=0-1&m=dev)
 
+### Documentation du projet
+
+- [Documentation générale](docs/README.md)
+- [Analyse fonctionnelle](docs/01-Analyse/README.md)
+- [Conception technique](docs/02-Conception/README.md)
+
 ## Sécurité, erreurs et journalisation
 
 La plateforme devra notamment prévoir :
