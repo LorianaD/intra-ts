@@ -3,7 +3,7 @@
 # ============================================================
 # Extends the main Docker Compose configuration with live
 # source file synchronization, automatic TypeScript compilation,
-# and development-specific Nginx settings.
+# development-specific Nginx settings and database administration.
 #
 # Usage:
 # docker compose -f compose.yaml -f compose.dev.yaml up -d
@@ -47,9 +47,38 @@ services:
     # Install locked dependencies and start TypeScript watch mode.
     command: sh -c "npm ci && npm run dev"
 
+  # ----------------------------------------------------------
+  # pgAdmin - PostgreSQL administration interface
+  # ----------------------------------------------------------
+  pgadmin:
+    image: dpage/pgadmin4:9.20
+    container_name: intraverse-pgadmin
+
+    restart: unless-stopped
+
+    environment:
+      PGADMIN_DEFAULT_EMAIL: ${PGADMIN_EMAIL}
+      PGADMIN_DEFAULT_PASSWORD: ${PGADMIN_PASSWORD}
+
+    # Expose pgAdmin only on the local machine.
+    ports:
+      - "127.0.0.1:${PGADMIN_PORT:-5050}:80"
+
+    volumes:
+      # Persist pgAdmin settings and registered servers.
+      - pgadmin_data:/var/lib/pgadmin
+
+    # Wait until PostgreSQL is ready to accept connections.
+    depends_on:
+      db:
+        condition: service_healthy
+
 # ------------------------------------------------------------
 # Persistent volumes
 # ------------------------------------------------------------
 volumes:
   # Store frontend dependencies independently of the host system.
   frontend_node_modules:
+
+  # Store pgAdmin configuration and registered database servers.
+  pgadmin_data:
