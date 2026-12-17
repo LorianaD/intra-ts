@@ -2,8 +2,14 @@
 # INTRAVERSE - CONTINUOUS INTEGRATION (CI)
 # ============================================================
 # This workflow is the main CI orchestrator.
-# It calls the frontend and backend workflows to ensure
-# that both parts of the application compile successfully.
+#
+# It coordinates three independent reusable workflows:
+# - Frontend CI: TypeScript compilation and frontend tests.
+# - Backend CI: Java compilation and backend tests.
+# - Database CI: PostgreSQL connectivity and migration tests.
+#
+# This separation of responsibilities improves maintainability,
+# failure isolation and pipeline execution efficiency.
 # ============================================================
 
 name: CI
@@ -33,15 +39,34 @@ permissions:
     contents: read
 
 # List of jobs to execute.
-# Both jobs are independent and run in parallel.
+# All three jobs are independent and run in parallel.
+# Each job delegates its execution to a reusable workflow.
 jobs:
 
-    # Calls the reusable frontend workflow.
+    # --------------------------------------------------------
+    # Frontend Continuous Integration
+    # --------------------------------------------------------
+    # Calls the reusable frontend workflow to validate
+    # TypeScript compilation and frontend checks.
     frontend:
         name: Frontend CI
         uses: ./.github/workflows/frontend-ci.yml
 
-    # Calls the reusable backend workflow.
+    # --------------------------------------------------------
+    # Backend Continuous Integration
+    # --------------------------------------------------------
+    # Calls the reusable backend workflow to validate
+    # Java compilation and backend checks.
     backend:
         name: Backend CI
         uses: ./.github/workflows/backend-ci.yml
+
+    # --------------------------------------------------------
+    # Database Continuous Integration
+    # --------------------------------------------------------
+    # Calls the reusable database workflow to validate
+    # PostgreSQL connectivity and Flyway migrations
+    # using an isolated database test environment.
+    database:
+        name: Database CI
+        uses: ./.github/workflows/db-ci.yml
