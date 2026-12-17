@@ -1,0 +1,160 @@
+# ============================================================
+# INTRAVERSE - DATABASE CI
+# ============================================================
+# This workflow validates the database infrastructure
+# independently of the frontend and backend workflows.
+#
+# Technologies:
+# - PostgreSQL 18
+# - Docker Compose
+# - Java 25
+# - Maven
+# - Flyway
+# - JUnit
+#
+# Responsibilities:
+# - Start an isolated PostgreSQL test database.
+# - Verify database availability and SQL connectivity.
+# - Apply and validate Flyway migrations.
+# - Execute database migration integration tests.
+# - Display diagnostic logs when a step fails.
+# - Clean up the database test environment.
+#
+# Future improvements:
+# - SQL constraint tests by functional module.
+# - Database integration test reports.
+# - Schema integrity and consistency checks.
+# ============================================================
+
+name: Database CI
+
+# Makes this workflow reusable.
+# It is called by the main ci.yml workflow.
+on:
+    workflow_call:
+
+jobs:
+
+    # Unique identifier of the database job.
+    database-check:
+
+        # Job name displayed in the GitHub Actions interface.
+        name: Database Check
+
+        # Operating system used by the GitHub-hosted runner.
+        # Ubuntu provides the environment required to execute
+        # Docker Compose and Maven commands.
+        runs-on: ubuntu-24.04
+
+        # Maximum execution time in minutes.
+        # Prevents the job from running indefinitely if
+        # database startup or test execution fails.
+        timeout-minutes: 15
+
+        # List of steps executed sequentially.
+        # Diagnostic and cleanup steps use explicit conditions
+        # to run even when a previous step fails.
+        steps:
+
+            # ------------------------------------------------
+            # 1. Checkout repository
+            # ------------------------------------------------
+            # Downloads the repository files to the runner.
+            # Provides access to Docker Compose configuration,
+            # SQL migrations and database integration tests.
+            - name: Checkout repository
+              uses: actions/checkout@v4
+
+            # ------------------------------------------------
+            # 2. Setup Java
+            # ------------------------------------------------
+            # Installs the Java Development Kit required
+            # to execute Flyway integration tests with Maven.
+            #
+            # The Java version must match the version
+            # defined in the backend pom.xml file.
+            - name: Setup Java
+              uses: actions/setup-java@v4
+              with:
+                  java-version: '25'
+                  distribution: 'temurin'
+
+            # ------------------------------------------------
+            # 3. Make Maven Wrapper executable
+            # ------------------------------------------------
+            # Linux requires execution permissions to run
+            # the Maven Wrapper shell script (mvnw).
+            - name: Make Maven Wrapper executable
+              working-directory: backend
+              run: chmod +x mvnw
+
+            # ------------------------------------------------
+            # 4. Start PostgreSQL test database
+            # ------------------------------------------------
+            # Starts the isolated database environment
+            # defined in compose.test.yaml.
+            #
+            # The test database is independent of the
+            # development database and uses temporary storage.
+            #
+            # The --wait option ensures that PostgreSQL
+            # passes its healthcheck before continuing.
+            - name: Start PostgreSQL test database
+              run: docker compose -f compose.test.yaml up -d --wait --wait-timeout 120
+
+            # ------------------------------------------------
+            # 5. Check PostgreSQL connection
+            # ------------------------------------------------
+            # Executes a SQL query against the test database
+            # using the PostgreSQL command-line client.
+            #
+            # ON_ERROR_STOP ensures that SQL errors cause
+            # the command to return a non-zero exit code.
+            - name: Check PostgreSQL connection
+              run: |
+                  docker compose -f compose.test.yaml exec -T db-test \
+                    sh -c 'PGPASSWORD="$POSTGRES_PASSWORD" psql -h 127.0.0.1 -U "$POSTGRES_USER" -d "$POSTGRES_DB" -v ON_ERROR_STOP=1 -c "SELECT version();"'
+
+            # ------------------------------------------------
+            # 6. Run database migration tests
+            # ------------------------------------------------
+            # Removes previously generated Maven build files
+            # before compiling and executing the tests.
+            #
+            # This prevents outdated SQL migrations or compiled
+            # resources from affecting the test results.
+            #
+            # DatabaseMigrationIT applies all available Flyway
+            # migrations and validates their consistency.
+            #
+            # The job fails if a migration cannot be applied
+            # or if an integration test fails.
+            - name: Run database migration tests
+              working-directory: backend
+              run: ./mvnw clean -Dtest=DatabaseMigrationIT test
+
+            # ------------------------------------------------
+            # 7. Display PostgreSQL logs on failure
+            # ------------------------------------------------
+            # Displays the database container logs when
+            # a previous step fails.
+            #
+            # These logs help identify startup, configuration,
+            # connection and migration errors.
+            - name: Display PostgreSQL logs
+              if: failure()
+              run: docker compose -f compose.test.yaml logs db-test
+
+            # ------------------------------------------------
+            # 8. Stop PostgreSQL test database
+            # ------------------------------------------------
+            # Stops and removes the database test container
+            # and its associated Docker network.
+            #
+            # Temporary test data is discarded.
+            #
+            # The always() condition ensures that cleanup
+            # is attempted even when a previous step fails.
+            - name: Stop PostgreSQL test database
+              if: always()
+              run: docker compose -f compose.test.yaml down
