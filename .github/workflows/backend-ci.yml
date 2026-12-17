@@ -103,3 +103,48 @@ jobs:
             # A database connection is not required at this stage.
             - name: Compile backend
               run: ./mvnw compile
+
+            # ------------------------------------------------
+            # 5. Start PostgreSQL test database
+            # ------------------------------------------------
+            # Starts the isolated PostgreSQL container and
+            # waits until its healthcheck succeeds.
+            - name: Start PostgreSQL test database
+              working-directory: .
+              run: docker compose -f compose.test.yaml up -d --wait --wait-timeout 120
+
+            # ------------------------------------------------
+            # 6. Check PostgreSQL connection
+            # ------------------------------------------------
+            # Executes a SQL query against the test database.
+            - name: Check PostgreSQL connection
+              working-directory: .
+              run: |
+                  docker compose -f compose.test.yaml exec -T db-test \
+                    sh -c 'PGPASSWORD="$POSTGRES_PASSWORD" psql -h 127.0.0.1 -U "$POSTGRES_USER" -d "$POSTGRES_DB" -v ON_ERROR_STOP=1 -c "SELECT version();"'
+
+            # ------------------------------------------------
+            # 7. Run database migration tests
+            # ------------------------------------------------
+            # Executes the Flyway integration test against
+            # the PostgreSQL test database.
+            - name: Run database migration tests
+              run: ./mvnw -Dtest=DatabaseMigrationIT test
+
+            # ------------------------------------------------
+            # 8. Display PostgreSQL logs on failure
+            # ------------------------------------------------
+            - name: Display PostgreSQL logs
+              if: failure()
+              working-directory: .
+              run: docker compose -f compose.test.yaml logs db-test
+
+            # ------------------------------------------------
+            # 9. Stop PostgreSQL test database
+            # ------------------------------------------------
+            # Cleans up the test environment even if
+            # a previous step has failed.
+            - name: Stop PostgreSQL test database
+              if: always()
+              working-directory: .
+              run: docker compose -f compose.test.yaml down
