@@ -116,6 +116,7 @@ Le projet repose sur une séparation entre le frontend, le backend et la base de
     │   └── workflows/
     │       ├── ci.yml
     │       ├── backend-ci.yml
+    │       ├── db-ci.yml
     │       └── frontend-ci.yml
     ├── .vscode/
     │   └── settings.json
@@ -199,7 +200,7 @@ Le backend utilise une construction Docker multi-stage :
 - Génération d'une archive JAR.
 - Exécution avec Eclipse Temurin 25 JRE.
 
-Les dépendances sont installées. Les migrations Flyway des modules 01 (utilisateurs et rôles) et 02 (organisation scolaire) ont été validées localement. Le reste de la configuration fonctionnelle évolue avec le développement.
+Les dépendances sont installées. La migration Flyway V1 du module 01 (utilisateurs et rôles) est intégrée à la branche principale. La migration V2 du module 02 (organisation scolaire) est encore en cours de développement sur une branche dédiée et n'est pas intégrée à main. Le reste de la configuration fonctionnelle évolue avec le développement.
 
 ## Installation
 
@@ -469,7 +470,7 @@ Pour exécuter Maven directement sur la machine hôte, installer un JDK Java 25.
 
 ```bat
 cd backend
-mvnw.cmd -Dtest=DatabaseMigrationIT test
+mvnw.cmd clean -Dtest=DatabaseMigrationIT test
 cd ..
 ```
 
@@ -477,7 +478,7 @@ cd ..
 
 ```powershell
 cd backend
-.\mvnw.cmd -Dtest=DatabaseMigrationIT test
+.\mvnw.cmd clean -Dtest=DatabaseMigrationIT test
 cd ..
 ```
 
@@ -485,13 +486,13 @@ cd ..
 
 ```bash
 cd backend
-./mvnw -Dtest=DatabaseMigrationIT test
+./mvnw clean -Dtest=DatabaseMigrationIT test
 cd ..
 ```
 
 Si le script Unix n'est pas exécutable, lancer `chmod +x mvnw` depuis le dossier backend.
 
-Le test applique et valide les migrations sur PostgreSQL et vérifie qu'aucune migration ne reste en attente. Il ne valide pas encore les règles métier ni les opérations des repositories.
+La commande Maven commence par `clean` pour supprimer les fichiers générés lors de compilations précédentes, notamment les anciennes migrations éventuellement conservées dans `target/` après un changement de branche. Le test applique et valide les migrations présentes dans les sources de la branche courante sur PostgreSQL et vérifie qu'aucune migration ne reste en attente. Il ne valide pas encore les règles métier ni les opérations des repositories.
 
 ### Arrêter la base de test
 
@@ -731,21 +732,27 @@ L'intégration continue repose sur GitHub Actions. Le workflow principal est dé
 
 | Workflow | Responsabilité |
 | --- | --- |
-| `ci.yml` | Orchestration des workflows frontend et backend |
+| `ci.yml` | Orchestration des workflows frontend, backend et base de données |
 | `frontend-ci.yml` | Vérification de la compilation frontend |
-| `backend-ci.yml` | Compilation Maven et vérifications PostgreSQL/Flyway |
+| `backend-ci.yml` | Nettoyage des fichiers générés et compilation Java avec Maven |
+| `db-ci.yml` | Vérification de PostgreSQL et tests des migrations Flyway |
 
-Les checks frontend et backend sont indépendants. L'extension du workflow backend avec PostgreSQL est en cours de validation sur GitHub Actions.
+Les trois workflows réutilisables sont indépendants et s'exécutent en parallèle. Ils séparent les responsabilités du frontend, du backend et de la base de données.
+
+Les trois contrôles ont réussi sur la Pull Request #113 du 17 décembre 2026. La séparation des workflows est validée sur GitHub Actions. Le contrôle Database Check devra être ajouté aux vérifications obligatoires de main, en complément des contrôles frontend et backend existants.
 
 ### Vérifications PostgreSQL
 
 - Démarrage du conteneur de test et contrôle de son état de santé.
 - Vérification de la connexion SQL.
+- Nettoyage Maven des fichiers générés précédemment.
 - Exécution du test `DatabaseMigrationIT`.
 - Validation des migrations Flyway.
 - Nettoyage de l'environnement de test.
 
-Le 17 décembre 2026, le test local des migrations V1 et V2 a réussi sur PostgreSQL 18.7 (1 test, 0 échec, 0 erreur).
+Le contrôle Database CI a réussi lors de la Pull Request #113. Le test charge les migrations de la branche courante depuis `src/main/resources/db/migration/`. La migration V1 est intégrée à main ; la migration V2 reste à intégrer dans une prochaine Pull Request.
+
+Les migrations SQL de l'application sont conservées dans `backend/src/main/resources/db/migration/`. La classe Java exécutant le test d'intégration se trouve dans `backend/src/test/java/com/intraverse/backend/database/`. Les futurs scripts SQL de test des contraintes pourront être organisés dans `backend/src/test/resources/db/tests/`.
 
 Les commandes de reproduction sont disponibles dans la section [Environnement de test PostgreSQL](#environnement-de-test-postgresql).
 
@@ -753,6 +760,7 @@ Les commandes de reproduction sont disponibles dans la section [Environnement de
 
 - Tests unitaires et tests du frontend.
 - Tests des repositories, services et controllers.
+- Tests SQL des contraintes par module et rapports de tests.
 - Tests fonctionnels et d'intégration supplémentaires.
 - Vérification de la qualité du code.
 - Construction et publication automatisées des images Docker.
@@ -769,7 +777,7 @@ Les contrôles CI ne constituent pas encore un pipeline de déploiement continu.
 | MCD et MLD globaux | En cours de réalisation |
 | Cahier des charges et user stories | En cours |
 | Maquettes Figma | Premiers écrans réalisés |
-| MPD et scripts SQL | MPD à finaliser ; migrations V1 et V2 validées localement |
+| MPD et scripts SQL | MPD à finaliser ; V1 intégrée à main, V2 en cours de développement |
 | Initialisation Spring Boot | Réalisée |
 | Configuration PostgreSQL | Réalisée |
 | Infrastructure Docker | Réalisée |
@@ -779,8 +787,8 @@ Les contrôles CI ne constituent pas encore un pipeline de déploiement continu.
 | Framework CSS maison | En cours |
 | Intégration de la maquette | À poursuivre |
 | Développement de l'API REST | À poursuivre |
-| Intégration continue | Compilation configurée ; vérifications PostgreSQL en cours de validation sur GitHub Actions |
-| Tests des migrations PostgreSQL | Test local réussi |
+| Intégration continue | Trois workflows indépendants validés sur la PR #113 |
+| Tests des migrations PostgreSQL | Database CI opérationnelle sur la PR #113 |
 | Déploiement | À définir |
 
 Ces statuts seront mis à jour au fil du projet.
