@@ -1,20 +1,28 @@
 # ============================================================
 # INTRAVERSE - BACKEND CI
 # ============================================================
-# This workflow checks that the backend compiles successfully.
+# This workflow validates the backend application
+# independently of the frontend and database workflows.
 #
 # Technologies:
 # - Java 25
 # - Spring Boot
 # - Maven
-# - PostgreSQL
-# - Flyway
+#
+# Current responsibilities:
+# - Configure the Java build environment.
+# - Validate Maven compilation.
+#
+# Database connectivity and Flyway migration tests
+# are handled independently by the Database CI workflow.
 #
 # Future improvements:
-# - Unit tests
-# - Integration tests
-# - Database migration checks
-# - Dependency caching
+# - Unit tests.
+# - Repository tests.
+# - Service tests.
+# - Controller tests.
+# - Code quality checks.
+# - Dependency caching.
 # ============================================================
 
 name: Backend CI
@@ -33,7 +41,6 @@ jobs:
         name: Backend Check
 
         # Operating system used by the GitHub-hosted runner.
-        # A runner is a virtual machine that executes the job.
         runs-on: ubuntu-24.04
 
         # Maximum execution time in minutes.
@@ -44,7 +51,7 @@ jobs:
         defaults:
             run:
 
-                # All "run" commands are executed from
+                # All run commands are executed from
                 # the backend directory instead of
                 # the repository root directory.
                 working-directory: backend
@@ -57,8 +64,8 @@ jobs:
             # 1. Checkout repository
             # ------------------------------------------------
             # Downloads the repository files to the runner.
-            # This allows the following steps to access
-            # the Java source code and Maven configuration.
+            # Provides access to Java source files and
+            # Maven project configuration.
             - name: Checkout repository
               uses: actions/checkout@v4
 
@@ -82,24 +89,22 @@ jobs:
             # ------------------------------------------------
             # Linux requires execution permissions to run
             # the Maven Wrapper shell script (mvnw).
-            #
-            # chmod +x grants execution permission to the file.
             - name: Make Maven Wrapper executable
               run: chmod +x mvnw
 
             # ------------------------------------------------
             # 4. Compile backend
             # ------------------------------------------------
+            # Removes previously generated build files
+            # before compiling the Java source code.
+            #
             # The Maven Wrapper uses the Maven version
             # defined in the project configuration.
             #
-            # The compile command downloads the required
-            # dependencies and compiles the Java source code.
+            # If a compilation error occurs, the command
+            # returns a non-zero exit code and the job fails.
             #
-            # If a compilation error occurs, the command returns
-            # a non-zero exit code and the job fails.
-            #
-            # Unit and integration tests are not executed yet.
-            # A database connection is not required at this stage.
+            # No database connection is required at this stage.
+            # Database tests are handled by db-ci.yml.
             - name: Compile backend
-              run: ./mvnw compile
+              run: ./mvnw clean compile

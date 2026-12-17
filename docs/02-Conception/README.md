@@ -1,27 +1,25 @@
-## Modèle Conceptuel de Données (MCD)
+# 02 — Conception
 
-Le MCD représente les entités, leurs attributs,
-leurs associations et leurs cardinalités,
-indépendamment du système de gestion de base de données.
+Cette section regroupe les travaux de conception
+fonctionnelle et technique du projet IntraVerse.
 
-![Modèle Conceptuel de Données](./MCD/IntraVerse-MCD.png)
+## Sommaire
 
-[Consulter les différentes versions du MCD](./MCD/)
+| Section | Description | Documentation |
+| --- | --- | --- |
+| Base de données | Modélisation conceptuelle, logique et physique de la base de données. | [Consulter](./database/) |
 
-## Modèle Logique de Données (MLD)
+## Base de données
 
-Le MLD traduit le modèle conceptuel en un modèle
-relationnel en définissant les tables, les clés
-primaires et les clés étrangères.
+La modélisation de la base de données repose sur
+la méthode Merise.
 
-![Modèle Logique de Données](./MLD/IntraVerse-MLD.png)
+- [Conception de la base de données](./database/)
+- [Modèle Conceptuel de Données (MCD)](./database/MCD/)
+- [Modèle Logique de Données (MLD)](./database/MLD/)
+- [Modèle Physique de Données (MPD)](./database/MPD/)
+- [Documentation des modules](./database/Modules/)
 
-[Consulter les différentes versions du MLD](./MLD/)
+---
 
-## Modèle Physique de Données (MPD)
-
-Le MPD précise les types de données, les contraintes
-d'intégrité et les caractéristiques techniques
-nécessaires à l'implémentation de la base de données.
-
-Cette étape reste à finaliser.
+[Retour à la documentation](../README.md)

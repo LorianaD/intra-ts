@@ -16,6 +16,7 @@
 - [Installation](#installation)
 - [Environnement de développement](#environnement-de-développement)
 - [Environnement standard](#environnement-standard)
+- [Environnement de test PostgreSQL](#environnement-de-test-postgresql)
 - [Framework CSS maison](#framework-css-maison)
 - [Commandes utiles](#commandes-utiles)
 - [Conception et documentation](#conception-et-documentation)
@@ -111,10 +112,21 @@ Node.js est utilisé comme environnement de compilation TypeScript pour le front
 Le projet repose sur une séparation entre le frontend, le backend et la base de données.
 
     intra-ts/
+    ├── .github/
+    │   └── workflows/
+    │       ├── ci.yml
+    │       ├── backend-ci.yml
+    │       ├── db-ci.yml
+    │       └── frontend-ci.yml
     ├── .vscode/
     │   └── settings.json
     ├── backend/
     │   ├── src/
+    │   │   ├── main/
+    │   │   └── test/
+    │   ├── pom.xml
+    │   ├── mvnw
+    │   ├── mvnw.cmd
     │   └── Dockerfile
     ├── docs/
     ├── frontend/
@@ -145,6 +157,7 @@ Le projet repose sur une séparation entre le frontend, le backend et la base de
     ├── .gitignore
     ├── compose.yaml
     ├── compose.dev.yaml
+    ├── compose.test.yaml
     └── README.md
 
 Le dossier `dist/` contient les fichiers JavaScript générés lors de la compilation TypeScript.
@@ -156,9 +169,10 @@ Le dossier `dist/` contient les fichiers JavaScript générés lors de la compil
 | `frontend` | Servir les fichiers de l'application avec Nginx |
 | `frontend-watch` | Compiler automatiquement le TypeScript en développement |
 | `backend` | Exécuter l'application Spring Boot |
-| `db` | Héberger la base de données PostgreSQL |
+| `db` | Héberger la base de données PostgreSQL de l’application |
+| `db-test` | Héberger la base PostgreSQL isolée destinée aux tests |
 
-Le service `frontend-watch` est uniquement disponible dans l'environnement de développement.
+Le service `frontend-watch` est uniquement disponible dans l'environnement de développement. Le service `db-test` est défini séparément dans `compose.test.yaml`.
 
 ### Architecture backend
 
@@ -186,8 +200,7 @@ Le backend utilise une construction Docker multi-stage :
 - Génération d'une archive JAR.
 - Exécution avec Eclipse Temurin 25 JRE.
 
-Les dépendances sont installées, mais leur configuration
-fonctionnelle sera réalisée progressivement.
+Les dépendances sont installées. La migration Flyway V1 du module 01 (utilisateurs et rôles) est intégrée à la branche principale. La migration V2 du module 02 (organisation scolaire) est encore en cours de développement sur une branche dédiée et n'est pas intégrée à main. Le reste de la configuration fonctionnelle évolue avec le développement.
 
 ## Installation
 
@@ -232,15 +245,25 @@ L'accès au dépôt nécessite les autorisations GitHub appropriées.
 
 ### 2. Configurer les variables d'environnement
 
-Créer un fichier `.env` à partir du fichier `.env.example`.
+Créer un fichier `.env` à partir du fichier `.env.example` à la racine du dépôt. Si un fichier `.env` existe déjà, le compléter sans l’écraser.
 
 **Windows — CMD / Cmder :**
 
-    copy .env.example .env
+```bat
+copy .env.example .env
+```
+
+**Windows — PowerShell :**
+
+```powershell
+Copy-Item .env.example .env
+```
 
 **macOS / Linux :**
 
-    cp .env.example .env
+```bash
+cp .env.example .env
+```
 
 Modifier le mot de passe PostgreSQL dans le fichier `.env`.
 
@@ -253,6 +276,16 @@ Modifier le mot de passe PostgreSQL dans le fichier `.env`.
     FRONTEND_PORT=3000
 
 La valeur `change_me` est un exemple et doit être remplacée.
+
+Si le service pgAdmin est disponible dans la version de `compose.dev.yaml` utilisée et que les variables suivantes ne figurent pas encore dans les fichiers d'environnement, les ajouter avec un mot de passe local personnalisé :
+
+```dotenv
+PGADMIN_EMAIL=admin@intraverse.local
+PGADMIN_PASSWORD=change_me
+PGADMIN_PORT=5050
+```
+
+Le mot de passe pgAdmin doit également être remplacé. Ne jamais copier les identifiants réels dans le fichier `.env.example`. pgAdmin est facultatif pour les tests PostgreSQL.
 
 **Important :** le fichier `.env` contient des informations propres à chaque environnement et ne doit jamais être versionné.
 
@@ -281,6 +314,48 @@ L'environnement de développement combine les fichiers `compose.yaml` et `compos
 | PostgreSQL | localhost:5433 |
 
 Les ports exposés sont accessibles uniquement depuis la machine locale.
+
+### Démarrer PostgreSQL seul
+
+Depuis la racine du dépôt, après avoir configuré le fichier `.env` :
+
+```bash
+docker compose up -d db
+docker compose ps db
+```
+
+Consulter les logs :
+
+```bash
+docker compose logs -f db
+```
+
+Ouvrir une session SQL dans le conteneur (adapter les valeurs si elles ont été modifiées dans `.env`) :
+
+```bash
+docker compose exec db psql -U intraverse -d intraverse
+```
+
+Quelques commandes PostgreSQL utiles dans `psql` :
+
+| Commande | Description |
+| --- | --- |
+| `\l` | Lister les bases de données |
+| `\dt` | Lister les tables visibles |
+| `\d nom_table` | Décrire une table |
+| `SELECT version();` | Afficher la version de PostgreSQL |
+| `SELECT * FROM flyway_schema_history ORDER BY installed_rank;` | Consulter les migrations après leur exécution |
+| `\q` | Quitter psql |
+
+### Administration graphique avec pgAdmin (si disponible)
+
+Le service pgAdmin, lorsqu'il est intégré à `compose.dev.yaml`, est accessible à l'adresse http://localhost:5050 après avoir configuré ses variables dans `.env`.
+
+```bash
+docker compose -f compose.yaml -f compose.dev.yaml up -d pgadmin
+```
+
+Pour enregistrer PostgreSQL dans pgAdmin, utiliser le nom du service Docker `db`, le port interne `5432`, la base et les identifiants renseignés dans `.env`. Le port `5433` est réservé à la connexion depuis la machine hôte, pas entre les conteneurs.
 
 ### Développement frontend
 
@@ -355,6 +430,79 @@ Arrêter les services :
 Cet environnement utilise les fichiers intégrés aux images Docker lors de leur construction.
 
 Il constitue une base pour un futur environnement de production, mais ne représente pas encore un déploiement de production sécurisé.
+
+## Environnement de test PostgreSQL
+
+Le fichier `compose.test.yaml` définit un environnement indépendant de la base de développement. Les données de test sont stockées temporairement en mémoire et ne sont pas conservées après l'arrêt du conteneur.
+
+| Paramètre | Valeur |
+| --- | --- |
+| Service Docker | `db-test` |
+| Conteneur | `intraverse-db-test` |
+| Base de données | `intraverse_test` |
+| Utilisateur | `intraverse_test` |
+| Mot de passe de test | `intraverse_test` |
+| Adresse hôte | `127.0.0.1:5434` |
+| Port interne | `5432` |
+
+Ces identifiants sont réservés au conteneur local de test et ne doivent pas être utilisés dans un environnement réel. Le fichier `.env` de développement n'est pas nécessaire pour cette configuration autonome.
+
+### Démarrer et vérifier la base de test
+
+Depuis la racine du projet :
+
+```bash
+docker compose -f compose.test.yaml up -d --wait
+docker compose -f compose.test.yaml ps
+```
+
+Ouvrir une session SQL dans le conteneur de test :
+
+```bash
+docker compose -f compose.test.yaml exec db-test psql -U intraverse_test -d intraverse_test
+```
+
+### Exécuter le test des migrations Flyway
+
+Pour exécuter Maven directement sur la machine hôte, installer un JDK Java 25. Maven Wrapper est fourni par le dépôt.
+
+**Windows — CMD / Cmder :**
+
+```bat
+cd backend
+mvnw.cmd clean -Dtest=DatabaseMigrationIT test
+cd ..
+```
+
+**Windows — PowerShell :**
+
+```powershell
+cd backend
+.\mvnw.cmd clean -Dtest=DatabaseMigrationIT test
+cd ..
+```
+
+**macOS / Linux :**
+
+```bash
+cd backend
+./mvnw clean -Dtest=DatabaseMigrationIT test
+cd ..
+```
+
+Si le script Unix n'est pas exécutable, lancer `chmod +x mvnw` depuis le dossier backend.
+
+La commande Maven commence par `clean` pour supprimer les fichiers générés lors de compilations précédentes, notamment les anciennes migrations éventuellement conservées dans `target/` après un changement de branche. Le test applique et valide les migrations présentes dans les sources de la branche courante sur PostgreSQL et vérifie qu'aucune migration ne reste en attente. Il ne valide pas encore les règles métier ni les opérations des repositories.
+
+### Arrêter la base de test
+
+Depuis la racine du dépôt :
+
+```bash
+docker compose -f compose.test.yaml down
+```
+
+Cette commande arrête et supprime le conteneur de test et son réseau. Les données temporaires sont perdues. La base de développement reste indépendante.
 
 ## Framework CSS maison
 
@@ -436,6 +584,14 @@ Les commandes suivantes concernent l'environnement de développement.
 | Logs TypeScript | `docker compose -f compose.yaml -f compose.dev.yaml logs -f frontend-watch` |
 | Logs backend | `docker compose -f compose.yaml -f compose.dev.yaml logs -f backend` |
 | Logs PostgreSQL | `docker compose -f compose.yaml -f compose.dev.yaml logs -f db` |
+| Démarrer PostgreSQL seul | `docker compose up -d db` |
+| Accéder à PostgreSQL | `docker compose exec db psql -U intraverse -d intraverse` |
+| Démarrer la base de test | `docker compose -f compose.test.yaml up -d --wait` |
+| Vérifier la base de test | `docker compose -f compose.test.yaml ps` |
+| Logs PostgreSQL test | `docker compose -f compose.test.yaml logs -f db-test` |
+| Arrêter la base de test | `docker compose -f compose.test.yaml down` |
+
+Pour reconstruire uniquement le backend, utiliser `docker compose -f compose.yaml -f compose.dev.yaml up -d --build backend`. Les commandes Docker sont à lancer depuis la racine du dépôt.
 
 ### Persistance des données
 
@@ -467,6 +623,13 @@ La phase de conception comprend :
 - [Documentation générale](docs/README.md)
 - [Analyse fonctionnelle](docs/01-Analyse/README.md)
 - [Conception technique](docs/02-Conception/README.md)
+- [Conception de la base de données](docs/02-Conception/database/README.md)
+- [MCD](docs/02-Conception/database/MCD/README.md)
+- [MLD](docs/02-Conception/database/MLD/README.md)
+- [MPD](docs/02-Conception/database/MPD/README.md)
+- [Documentation des modules](docs/02-Conception/database/Modules/README.md)
+- [Maquettes](docs/03-Maquettes/README.md)
+- [Décisions architecturales (ADR)](docs/04-Decisions/README.md)
 
 ## Sécurité, erreurs et journalisation
 
@@ -511,9 +674,21 @@ Le projet utilise Git et GitHub pour le versionnement et la collaboration.
 | `feature/*` | Développement de fonctionnalités |
 | `fix/*` | Correction d'anomalies |
 | `docs/*` | Documentation |
+| `ci/*` | Intégration continue et automatisation des tests |
 | `chore/*` | Maintenance et configuration |
 
-Les modifications devront être intégrées à la branche principale via des Pull Requests après vérification.
+Les modifications doivent être intégrées à la branche principale via des Pull Requests après vérification.
+
+Avant de créer une branche, vérifier que les modifications locales sont sauvegardées, puis synchroniser la branche principale :
+
+```bash
+git status
+git switch main
+git pull origin main
+git switch -c feature/nom-fonctionnalite
+```
+
+Avant la fusion, examiner les fichiers modifiés et vérifier les contrôles CI. Toute suppression ou réorganisation de fichiers partagés doit préserver les liens de documentation existants.
 
 ### Convention de commits
 
@@ -553,29 +728,56 @@ Avant chaque commit :
 
 ## Tests et CI/CD
 
-La stratégie de tests et le pipeline d'intégration continue seront mis en place progressivement.
+L'intégration continue repose sur GitHub Actions. Le workflow principal est déclenché lors des pushes et Pull Requests ciblant `main`, ainsi que manuellement.
 
-Les vérifications prévues comprennent :
+| Workflow | Responsabilité |
+| --- | --- |
+| `ci.yml` | Orchestration des workflows frontend, backend et base de données |
+| `frontend-ci.yml` | Vérification de la compilation frontend |
+| `backend-ci.yml` | Nettoyage des fichiers générés et compilation Java avec Maven |
+| `db-ci.yml` | Vérification de PostgreSQL et tests des migrations Flyway |
 
-- Validation de la compilation TypeScript.
-- Tests du frontend.
-- Tests unitaires du backend.
-- Tests d'intégration.
-- Vérification des fichiers Docker.
-- Construction des images Docker.
+Les trois workflows réutilisables sont indépendants et s'exécutent en parallèle. Ils séparent les responsabilités du frontend, du backend et de la base de données.
+
+Les trois contrôles ont réussi sur la Pull Request #113 du 17 décembre 2026. La séparation des workflows est validée sur GitHub Actions. Le contrôle Database Check devra être ajouté aux vérifications obligatoires de main, en complément des contrôles frontend et backend existants.
+
+### Vérifications PostgreSQL
+
+- Démarrage du conteneur de test et contrôle de son état de santé.
+- Vérification de la connexion SQL.
+- Nettoyage Maven des fichiers générés précédemment.
+- Exécution du test `DatabaseMigrationIT`.
+- Validation des migrations Flyway.
+- Nettoyage de l'environnement de test.
+
+Le contrôle Database CI a réussi lors de la Pull Request #113. Le test charge les migrations de la branche courante depuis `src/main/resources/db/migration/`. La migration V1 est intégrée à main ; la migration V2 reste à intégrer dans une prochaine Pull Request.
+
+Les migrations SQL de l'application sont conservées dans `backend/src/main/resources/db/migration/`. La classe Java exécutant le test d'intégration se trouve dans `backend/src/test/java/com/intraverse/backend/database/`. Les futurs scripts SQL de test des contraintes pourront être organisés dans `backend/src/test/resources/db/tests/`.
+
+Les commandes de reproduction sont disponibles dans la section [Environnement de test PostgreSQL](#environnement-de-test-postgresql).
+
+### Évolutions prévues
+
+- Tests unitaires et tests du frontend.
+- Tests des repositories, services et controllers.
+- Tests SQL des contraintes par module et rapports de tests.
+- Tests fonctionnels et d'intégration supplémentaires.
 - Vérification de la qualité du code.
+- Construction et publication automatisées des images Docker.
+- Déploiement continu, à définir.
 
-La protection de la branche principale et les contrôles automatiques des Pull Requests restent à configurer.
+Les contrôles CI ne constituent pas encore un pipeline de déploiement continu.
 
 ## Avancement
 
 | Étape | Statut |
 | --- | --- |
 | Analyse des besoins et des rôles | En cours |
-| MCD et MLD | Réalisés, à valider |
+| MCD et MLD par module | Schémas disponibles, à valider |
+| MCD et MLD globaux | En cours de réalisation |
 | Cahier des charges et user stories | En cours |
 | Maquettes Figma | Premiers écrans réalisés |
-| MPD et script SQL | À finaliser |
+| MPD et scripts SQL | MPD à finaliser ; V1 intégrée à main, V2 en cours de développement |
 | Initialisation Spring Boot | Réalisée |
 | Configuration PostgreSQL | Réalisée |
 | Infrastructure Docker | Réalisée |
@@ -585,7 +787,8 @@ La protection de la branche principale et les contrôles automatiques des Pull R
 | Framework CSS maison | En cours |
 | Intégration de la maquette | À poursuivre |
 | Développement de l'API REST | À poursuivre |
-| Tests et CI/CD | À configurer |
+| Intégration continue | Trois workflows indépendants validés sur la PR #113 |
+| Tests des migrations PostgreSQL | Database CI opérationnelle sur la PR #113 |
 | Déploiement | À définir |
 
 Ces statuts seront mis à jour au fil du projet.
